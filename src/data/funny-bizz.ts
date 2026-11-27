@@ -49,13 +49,7 @@ That positions Pulse against smart rings built around continuous measurement. Th
 
 <strong>The business lesson:</strong> removing features can sharpen a proposition when the remaining benefit matters to a defined customer. Pulse is testing whether less technology can command a premium in a crowded wearable market.`;
 
-const mbappeCommentary = `Kylian Mbappé’s move from Nike to Swiss sportswear brand On involves more than a new endorsement. According to <a href="https://www.reuters.com/sports/swiss-sportswear-brand-signs-french-footballer-mbapp-nike-2026-09-18/" target="_blank" rel="noopener noreferrer">Reuters</a>, the agreement combines <strong>cash and an equity component</strong>, although its size and conditions have not been disclosed.
-
-<a href="https://press.on-running.com/on-enters-football-alongside-kylian-mbappe" target="_blank" rel="noopener noreferrer">On’s entry into football</a> involves Mbappé contributing to product development, with Thierry Henry as Director of Football. The company's first football boots are planned for 2027.
-
-<strong>For business leaders and managers:</strong> Strategic partnerships should deliver measurable commercial value, not just publicity. Equity can help align long-term interests.
-
-<strong>For athletes and sports personalities:</strong> Equity offers an opportunity to share in the value they help create, beyond endorsement fees — but also brings exposure to business risks.`;
+const mbappeCommentary = "Kylian Mbappé’s move from Nike to Swiss brand On involves more than a new endorsement. According to <a href=\"https://www.reuters.com/sports/swiss-sportswear-brand-signs-french-footballer-mbapp-nike-2026-09-18/\" target=\"_blank\" rel=\"noopener noreferrer\">Reuters</a>, the agreement combines cash and equity, though its size and conditions are undisclosed.\n\n<a href=\"https://press.on-running.com/on-enters-football-alongside-kylian-mbappe\" target=\"_blank\" rel=\"noopener noreferrer\">On’s entry into football</a> has Mbappé contributing to product development, with Thierry Henry as Director of Football. The first football boots are planned for 2027.\n\n<strong>For business leaders and managers:</strong> Partnerships should deliver measurable commercial value, not just publicity. Equity can help align long-term interests.\n\n<strong>For athletes and sports personalities:</strong> Equity offers a share in the value they help create, beyond endorsement fees, but also brings exposure to business risk.";
 
 const paperCommentary = `Trump’s fictional “AI cancelled, SI adopted” executive order is satire. The business question is whether AI can improve the finance function—or merely add another system to manage.
 
@@ -102,6 +96,20 @@ The results of Tesco, Sainsbury's, Kakuzi and Sasini illustrate why <strong>head
 For owners and CEOs, the real value of an annual review lies in <strong>the decisions it changes</strong> before the next business plan.`;
 
 export const funnyBizzItems: readonly FunnyBizzItem[] = [
+{
+  "id": "christmas-tree-pothole",
+  "publishedAt": "2026-11-27",
+  "sliderCategory": "Funny",
+  "category": "Community & Everyday Life",
+  "title": "A Christmas Miracle for Potholes",
+  "commentaryCopyHtml": "A couple in Pottstown, Pennsylvania, found an ingenious use for a Christmas tree. Tired of a longstanding pothole, they planted a Christmas tree in it!\n\nOther residents added decorations, the story attracted publicity, and the pothole was finally repaired.\n\nThe tree was subsequently moved to the roadside with an appropriate message: <strong>“Oh Come Hole-y Faithful.”</strong>\n\nLooking at some of our roads in Kenya, I wonder how many Christmas trees we would need this year!\n\n<a href=\"https://prod.aws.phillyvoice.com/pottstown-christmas-tree-pothole-pennsylvania-lowes/\" target=\"_blank\" rel=\"noopener noreferrer\">Read the full story — PhillyVoice</a>",
+  "copy": "A couple in Pottstown, Pennsylvania, found an ingenious use for a Christmas tree. Tired of a longstanding pothole, they planted a Christmas tree in it!\n\nOther residents added decorations, the story attracted publicity, and the pothole was finally repaired.\n\nThe tree was subsequently moved to the roadside with an appropriate message: “Oh Come Hole-y Faithful.”\n\nLooking at some of our roads in Kenya, I wonder how many Christmas trees we would need this year!\n\nRead the full story — PhillyVoice",
+  "archiveSummary": "A Christmas tree planted in a Pennsylvania pothole brought decorations, publicity and finally a repair. I wonder how many trees our Kenyan roads would need.",
+  "image": "/images/biz-buzz-christmas-tree-pothole-murtaza-saeed.jpg",
+  "alt": "Biz Buzz cartoon by Murtaza Saeed showing a decorated Christmas tree planted in a road pothole, with amused onlookers.",
+  "seoTitle": "A Christmas Miracle for Potholes – Biz Buzz",
+  "metaDescription": "Murtaza Saeed shares the amusing true story of how a Christmas tree helped get a longstanding pothole repaired in Pennsylvania. Could it inspire Kenyans?"
+},
   {
     id: 'executive-business-check-up',
     publishedAt: '2026-11-11',
@@ -381,8 +389,7 @@ export const funnyBizzItems: readonly FunnyBizzItem[] = [
     seoTitle: 'Mbappé Leaves Nike for On: The Equity Deal Explained',
     metaDescription: 'Why did Kylian Mbappé leave Nike for On? Explore the cash-and-equity deal, On’s football expansion and what it means for strategic partnerships.',
     illustrationDisclosure: 'AI-assisted editorial illustration.',
-    destinationUrl: '/mbappe-endorsement-to-ownership/',
-    ctaLabel: 'Read the Article'
+
   }
 ];
 

@@ -5,7 +5,7 @@ import { enhanceArticleTables } from '../src/integrations/responsive-tables.mjs'
 const find=(root,p)=>{const found=[];walkSync(root,n=>{if(p(n))found.push(n)});return found};
 const cls=(n,c)=>(n.attributes?.class??'').split(' ').includes(c);
 const text=n=>n.type===2?n.value:(n.children??[]).map(text).join('');let checks=0;
-for(const slug of ['quickmart-ipo-ksh7-50-is-it-worth-buying','from-paper-to-erp-ai-finance-function','mbappe-endorsement-to-ownership','can-cutting-prices-improve-your-business-performance','dont-invent-it-technify-it']){
+for(const slug of ['quickmart-ipo-ksh7-50-is-it-worth-buying','from-paper-to-erp-ai-finance-function','can-cutting-prices-improve-your-business-performance','dont-invent-it-technify-it']){
 const root=parse(await readFile('dist/'+slug+'/index.html','utf8'));
 const wrappers=find(root,n=>cls(n,'responsive-article-table'));
 for(const wrapper of wrappers){const rows=find(wrapper,n=>n.name==='tr').map(r=>r.children.filter(n=>['th','td'].includes(n.name)));const cards=find(wrapper,n=>cls(n,'comparison-card'));assert.equal(cards.length,rows.length-1);checks++;
