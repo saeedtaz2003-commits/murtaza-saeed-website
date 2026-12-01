@@ -25,7 +25,14 @@ for path in pages:
     assert len(p.canonical)==1, path
     assert p.canonical[0].startswith('https://murtazainsights.com/'), path
     assert p.meta.get('description') and p.meta.get('og:title') and p.meta.get('twitter:title'), path
-    assert p.meta['description']==p.meta['og:description']==p.meta['twitter:description'], path
+    if path == Path('dist/the-lighter-side/index.html'):
+        assert p.meta['description'] == 'The unusual, surprising and occasionally amusing side of business &amp; life.', path
+        assert p.meta['og:description'] == p.meta['twitter:description'] == 'The amusing, unusual and surprising side of business and life.', path
+        assert p.meta['og:title'] == p.meta['twitter:title'] == 'Biz Buzz — The Lighter Side of Life', path
+        assert p.meta['og:image'] == p.meta['twitter:image'] == 'https://murtazainsights.com/images/biz-buzz-by-murtaza-saeed-og.jpg', path
+        assert p.meta['og:image:width'] == '1200' and p.meta['og:image:height'] == '630', path
+    else:
+        assert p.meta['description']==p.meta['og:description']==p.meta['twitter:description'], path
     checks+=4
     for im in p.images:
         assert 'alt' in im, path

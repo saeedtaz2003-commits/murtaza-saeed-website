@@ -33,7 +33,7 @@ import '../styles/biz-buzz-action-footer.css';
 const { title = 'Murtaza Saeed | Business, Management & Systems Insights', description = 'Independent business, management and systems commentary by Murtaza Saeed, shaped by more than 35 years of professional experience.', image = '/images/murtaza-insights-full-logo-canonical.png', type = 'website', jsonLd, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(image, Astro.site);
-const { imageAlt, imageWidth, imageHeight } = Astro.props;
+const { imageAlt, imageWidth, imageHeight, socialTitle = title, socialDescription = description } = Astro.props;
 const socialPath = socialImage.pathname.toLowerCase();
 const socialImageType = socialPath.endsWith('.webp')
   ? 'image/webp'
@@ -67,8 +67,8 @@ const socialImageType = socialPath.endsWith('.webp')
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content={type} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={socialTitle} />
+    <meta property="og:description" content={socialDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={socialImage} />
     <meta property="og:image:secure_url" content={socialImage} />
@@ -77,8 +77,8 @@ const socialImageType = socialPath.endsWith('.webp')
     {imageWidth && <meta property="og:image:width" content={imageWidth} />}
     {imageHeight && <meta property="og:image:height" content={imageHeight} />}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={socialTitle} />
+    <meta name="twitter:description" content={socialDescription} />
     <meta name="twitter:image" content={socialImage} />
     {imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
