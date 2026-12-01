@@ -9,6 +9,7 @@ function contextFor(link: HTMLAnchorElement) {
     title, path: location.pathname };
 }
 function prepareWhatsApp(link: HTMLAnchorElement) {
+  if (link.hasAttribute('data-whatsapp-enquiry')) return;
   const url = new URL(link.href);
   // Sharing links have no recipient; preserve them unchanged.
   if (url.hostname !== 'wa.me' || url.pathname !== '/254726829626') return;
@@ -29,7 +30,8 @@ document.addEventListener('click', (event) => {
   const url = new URL(link.href);
   const context = contextFor(link);
   let name = '';
-  if (url.hostname === 'wa.me' && url.pathname === '/254726829626') name = 'whatsapp_updates_click';
+  if (link.hasAttribute('data-whatsapp-enquiry')) name = 'advisory_enquiry_click';
+  else if (url.hostname === 'wa.me' && url.pathname === '/254726829626') name = 'whatsapp_updates_click';
   else if (link.classList.contains('engagement-comment') || link.href.includes('7bd6s91ezQGqkLHf9')) name = 'comment_click';
   else if (link.href.includes('AWvix79y4bZUg7rQ6')) name = 'advisory_enquiry_click';
   else if (link.classList.contains('engagement-article') || link.hasAttribute('data-destination-link')) name = 'biz_buzz_article_click';
