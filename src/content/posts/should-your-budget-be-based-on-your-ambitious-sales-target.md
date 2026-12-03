@@ -219,7 +219,14 @@ These are management alternatives, not accounting or governance standards.
 <h2 id="budget-scorecard-title">Put Your Budget Review into Practice</h2>
 <p>Use this complimentary two-page scorecard to assess your budget assumptions, stress-test financial risks and record management decisions.</p>
 <p><strong>Before You Approve Your Budget — Boardroom Budget Review Scorecard</strong><br />PDF · 2 A4 pages · Version 1.1</p>
-<p><a class="button" href="/downloads/murtaza-insights-budget-review-scorecard-v1.1.pdf" download style="display:inline-block;max-width:100%;box-sizing:border-box;white-space:normal">Download Free Scorecard</a></p>
+<div data-content-share data-share-title="Before You Approve Your Budget — Free Scorecard" data-share-url="https://murtazainsights.com/budget-review-scorecard/" data-native-share-url="https://murtazainsights.com/budget-review-scorecard/?utm_source=native_share&amp;utm_medium=share&amp;utm_campaign=budget_review_scorecard&amp;utm_content=scorecard_share" data-copy-share-url="https://murtazainsights.com/budget-review-scorecard/?utm_source=copy_link&amp;utm_medium=share&amp;utm_campaign=budget_review_scorecard&amp;utm_content=scorecard_share">
+<div style="display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin:1rem 0">
+<a class="button" href="/downloads/murtaza-insights-budget-review-scorecard-v1.1.pdf" download style="max-width:100%;box-sizing:border-box;white-space:normal">Download Free Scorecard</a>
+<button class="button" type="button" data-share-trigger aria-label="Share Scorecard" style="border:0;max-width:100%;box-sizing:border-box;white-space:normal">Share Scorecard</button>
+</div>
+<div class="engagement-share-menu" data-share-fallback hidden aria-label="Share scorecard options" style="font-size:1rem;line-height:1.4"><a style="font-size:1rem" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmurtazainsights.com%2Fbudget-review-scorecard%2F%3Futm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dbudget_review_scorecard%26utm_content%3Dscorecard_share" target="_blank" rel="noopener noreferrer">Facebook</a><a style="font-size:1rem" href="https://wa.me/?text=https%3A%2F%2Fmurtazainsights.com%2Fbudget-review-scorecard%2F%3Futm_source%3Dwhatsapp%26utm_medium%3Dmessaging%26utm_campaign%3Dbudget_review_scorecard%26utm_content%3Dscorecard_share" target="_blank" rel="noopener noreferrer">WhatsApp</a><a style="font-size:1rem" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmurtazainsights.com%2Fbudget-review-scorecard%2F%3Futm_source%3Dlinkedin%26utm_medium%3Dsocial%26utm_campaign%3Dbudget_review_scorecard%26utm_content%3Dscorecard_share" target="_blank" rel="noopener noreferrer">LinkedIn</a><button type="button" data-copy-link style="font:inherit;padding:.4rem .65rem"><span data-copy-label>Copy Link</span></button></div>
+<span data-share-status role="status" aria-live="polite"></span>
+</div>
 </aside>
 
 ## Conclusion
