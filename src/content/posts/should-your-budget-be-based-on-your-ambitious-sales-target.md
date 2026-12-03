@@ -215,6 +215,13 @@ A single ambitious budget can also remain appropriate where the assumptions are 
 
 These are management alternatives, not accounting or governance standards.
 
+<aside aria-labelledby="budget-scorecard-title" style="background:#f5f0fb;border:1px solid #d8c6ef;border-left:4px solid #7447d7;border-radius:8px;padding:1rem;margin:1.5rem 0;overflow-wrap:anywhere">
+<h2 id="budget-scorecard-title">Put Your Budget Review into Practice</h2>
+<p>Use this complimentary two-page scorecard to assess your budget assumptions, stress-test financial risks and record management decisions.</p>
+<p><strong>Before You Approve Your Budget — Boardroom Budget Review Scorecard</strong><br />PDF · 2 A4 pages · Version 1.1</p>
+<p><a class="button" href="/downloads/murtaza-insights-budget-review-scorecard-v1.1.pdf" download style="display:inline-block;max-width:100%;box-sizing:border-box;white-space:normal">Download Free Scorecard</a></p>
+</aside>
+
 ## Conclusion
 
 I still see merit in ambitious sales targets. They challenge management to achieve more, and I would retain them regardless of the budgeting structure adopted.

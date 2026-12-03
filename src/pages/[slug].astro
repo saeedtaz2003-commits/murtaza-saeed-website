@@ -81,9 +81,9 @@ const articleSchema = {
     {!heroBeforeTitle && <img class="article-image" src={articleImage.src} alt={articleImage.alt} />}
     {post.data.takeaways && <section class="at-a-glance" aria-labelledby="glance-title"><p class="eyebrow" id="glance-title">At a glance</p><ul>{post.data.takeaways.map(item => <li><BrandText text={item} /></li>)}</ul></section>}
     <div class="article-reading">
-    {toc.length > 0 && <details class="mobile-toc contents-nav"><summary>In this article</summary><nav aria-label="Article contents">{toc.map(item => <a href={`#${item.id}`}>{item.label}</a>)}</nav></details>}
+    {toc.length > 0 && <details class="mobile-toc contents-nav"><summary>In this article</summary><nav aria-label="Article contents">{toc.map(item => <a href={`#${item.id}`}>{item.label}</a>)}{post.data.slug === "should-your-budget-be-based-on-your-ambitious-sales-target" && <a href="/downloads/murtaza-insights-budget-review-scorecard-v1.1.pdf" download style="background:#f5f0fb;color:#54249b;border-left:3px solid #7447d7;padding:.65rem;font-weight:700;text-decoration:underline;overflow-wrap:anywhere">Download Free Scorecard (PDF)</a>}</nav></details>}
     <div class:list={["article-grid", { "article-grid-no-toc": !toc.length }]}>
-      {toc.length > 0 && <aside class="article-toc contents-nav"><p>In this article</p><nav aria-label="Article contents">{toc.map(item => <a href={`#${item.id}`}>{item.label}</a>)}</nav></aside>}
+      {toc.length > 0 && <aside class="article-toc contents-nav"><p>In this article</p><nav aria-label="Article contents">{toc.map(item => <a href={`#${item.id}`}>{item.label}</a>)}{post.data.slug === "should-your-budget-be-based-on-your-ambitious-sales-target" && <a href="/downloads/murtaza-insights-budget-review-scorecard-v1.1.pdf" download style="background:#f5f0fb;color:#54249b;border-left:3px solid #7447d7;padding:.65rem;font-weight:700;text-decoration:underline;overflow-wrap:anywhere">Download Free Scorecard (PDF)</a>}</nav></aside>}
       <div class="prose"><Content />
     <ArticleSources sources={post.data.sources} title={post.data.sourcesTitle} />
     <div class="article-actions">
