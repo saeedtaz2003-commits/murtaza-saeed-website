@@ -96,6 +96,22 @@ The results of Tesco, Sainsbury's, Kakuzi and Sasini illustrate why <strong>head
 For owners and CEOs, the real value of an annual review lies in <strong>the decisions it changes</strong> before the next business plan.`;
 
 export const funnyBizzItems: readonly FunnyBizzItem[] = [
+  {
+    id: 'ussd-codes-alternative',
+    publishedAt: '2026-12-17',
+    sliderCategory: 'Funny',
+    category: 'Technology in Everyday Life',
+    title: 'Tired of USSD Codes?',
+    image: '/images/SM-010-Zuri-Web-Slider-Approved.jpg',
+    alt: 'Smartphone displaying a generic assistant conversation, surrounded by crossed-out USSD codes; text reads Tired of USSD CODES? Try this alternative...; M3G by Murtaza Saeed logo.',
+    copy: 'Buying airtime, checking balances and finding the right bundle need not involve remembering USSD codes. Discover a more convenient alternative in this M3G post.',
+    archiveSummary: 'A practical alternative to remembering USSD codes for Safaricom transactions.',
+    destinationUrl: 'https://www.facebook.com/share/p/1CZNGRDnwf/',
+    ctaLabel: 'Read more on Facebook',
+    seoTitle: 'Tired of USSD Codes? A Smarter Alternative | Murtaza Insights',
+    metaDescription: 'Discover a convenient alternative to USSD codes for buying airtime, checking balances and finding bundle deals in Kenya.',
+    illustrationDisclosure: 'M3G original post. AI-assisted graphic and copy.'
+  },
 {
   "id": "christmas-tree-pothole",
   "publishedAt": "2026-11-27",

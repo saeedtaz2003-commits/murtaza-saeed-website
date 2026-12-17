@@ -16,6 +16,7 @@ export function getStaticPaths() {
 }
 
 const { item } = Astro.props;
+const isUssd = item.id === 'ussd-codes-alternative';
 const isExecutiveCheckUp = item.id === 'executive-business-check-up';
 const isBudgetMeme = item.id === 'budget-sales-target';
 const isKra = item.id === 'kra-prepopulated-tax-return';
@@ -27,7 +28,7 @@ const isLexus = item.id === 'lexus-motomorphosis';
 const isKenyaPower = item.id === 'kenya-power-profit';
 const hasUpdatedCommentary = ['kenya-power-profit', 'ozempic-victorias-secret', 'missed-hole-in-one'].includes(item.id);
 const isCanada = item.id === 'canada-swing-states-tariffs';
-const hasApprovedCopy = item.id === 'christmas-tree-pothole' || item.id === "quickmart-ipo-ksh7-50-is-it-worth-buying" || isExecutiveCheckUp || isCanada || isBudgetMeme || hasUpdatedCommentary || isKra || isPaper || isMbappe || isPulse || isTechnify || isLexus || item.id === 'papss-kenya-nigeria-shortcut';
+const hasApprovedCopy = isUssd || item.id === 'christmas-tree-pothole' || item.id === "quickmart-ipo-ksh7-50-is-it-worth-buying" || isExecutiveCheckUp || isCanada || isBudgetMeme || hasUpdatedCommentary || isKra || isPaper || isMbappe || isPulse || isTechnify || isLexus || item.id === 'papss-kenya-nigeria-shortcut';
 const isPapss = item.id === 'papss-kenya-nigeria-shortcut';
 const viewerUrl = funnyBizzViewerUrl(item.id);
 const linkedArticle = item.id === 'quickmart-ipo-ksh7-50-is-it-worth-buying'
@@ -40,8 +41,8 @@ const pageTitle = item.seoTitle ?? `${item.title} | Biz Buzz | Murtaza Insights`
 // Social platforms are more reliable with a lightweight, explicitly-sized image.
 // Keep each permalink item-specific so WhatsApp/Facebook can fetch the correct preview.
 const isCurrentQuickmart = item.id === 'quickmart-ipo-ksh7-50-is-it-worth-buying';
-const useOriginalSocialImage = item.id === "christmas-tree-pothole" || isExecutiveCheckUp || isBudgetMeme || isKenyaPower || isPaper || isKra || isMbappe || isPulse || isTechnify || isLexus || isCurrentQuickmart || item.id === 'papss-kenya-nigeria-shortcut';
-const socialSize = (item.id === "christmas-tree-pothole" || isCurrentQuickmart || isExecutiveCheckUp || isBudgetMeme || isKenyaPower || isKra || isMbappe || isPulse || isTechnify || isLexus) ? 1080 : useOriginalSocialImage ? 1254 : item.id === 'simbisa-customers-spend-less' ? 1080 : 1200;
+const useOriginalSocialImage = isUssd || item.id === "christmas-tree-pothole" || isExecutiveCheckUp || isBudgetMeme || isKenyaPower || isPaper || isKra || isMbappe || isPulse || isTechnify || isLexus || isCurrentQuickmart || item.id === 'papss-kenya-nigeria-shortcut';
+const socialSize = (isUssd || item.id === "christmas-tree-pothole" || isCurrentQuickmart || isExecutiveCheckUp || isBudgetMeme || isKenyaPower || isKra || isMbappe || isPulse || isTechnify || isLexus) ? 1080 : useOriginalSocialImage ? 1254 : item.id === 'simbisa-customers-spend-less' ? 1080 : 1200;
 const socialImage = useOriginalSocialImage ? item.image : `/images/social/${item.id}.jpg`;
 ---
 <Base
@@ -63,6 +64,7 @@ const socialImage = useOriginalSocialImage ? item.image : `/images/social/${item
     ...(isKra ? { citation: item.sources?.map(source => source.url) } : {}),
     ...(isMbappe ? { genre: item.category, keywords: ['sportswear strategy', 'endorsements', 'equity partnerships'], temporalCoverage: '2026-09' } : {}),
     ...(isLexus ? { genre: item.category, keywords: ['Lexus', 'MSCHF', 'Motomorphosis', 'brand marketing', 'automotive industry'], spatialCoverage: 'New York', temporalCoverage: '2026-09-24/2026-09-26' } : {}),
+    ...(isUssd ? { genre: item.category, publisher: { '@type': 'Organization', name: 'Murtaza Insights' }, datePublished: item.publishedAt } : {}),
     description,
     image: new URL(item.image, Astro.site).toString(),
     author: { '@type': 'Person', '@id': new URL('/about/#person', Astro.site).toString(), name: 'Murtaza Saeed', url: new URL('/about/', Astro.site).toString() }
