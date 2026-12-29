@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { defaultActions } from '../approved/render.mjs';
 import { previewExcerpt } from '../utils/article-preview.mjs';
 import ContentEngagement from '../components/ContentEngagement.astro';
 import WhatsAppAlerts from '../components/WhatsAppAlerts.astro';
@@ -46,11 +47,11 @@ const articleSchema = {
     name: 'Murtaza Saeed',
     url: new URL('/about/', Astro.site).toString(),
     sameAs: ['https://linkedin.com/in/murtaza-saeed'],
-    description: 'Former Chief Finance Manager and remote business advisor who qualified as a Chartered Accountant earlier in his career.'
+    description: 'Independent Remote Business Advisor & Commentator with decades of executive experience.'
   },
   publisher: {
     '@type': 'Organization',
-    name: 'Murtaza Saeed | Business, Management & Systems Insights',
+    name: 'Murtaza Insights',
     url: new URL('/', Astro.site).toString()
   },
   sponsor: isAdvertorial && post.data.sponsor ? {
@@ -59,9 +60,9 @@ const articleSchema = {
   } : undefined
 };
 ---
-<Base title={documentTitle} description={pageDescription} image={articleImage.src} imageAlt={articleImage.alt} imageWidth={articleImage.width} imageHeight={articleImage.height} type="article" jsonLd={articleSchema}>
+<Base articleEnd={true} title={documentTitle} description={pageDescription} image={articleImage.src} imageAlt={articleImage.alt} imageWidth={articleImage.width} imageHeight={articleImage.height} type="article" jsonLd={articleSchema}>
   <article class="article wrap">
-    {heroBeforeTitle && <img class="article-hero-first" src={articleImage.src} alt={articleImage.alt} width={articleImage.width} height={articleImage.height} />}
+    {heroBeforeTitle && <picture class="article-hero-first"><source type="image/webp" srcset={post.data.slug === 'should-your-budget-be-based-on-your-ambitious-sales-target' ? '/images/budget-sales-target-editorial-card.webp' : undefined} /><img src={articleImage.src} alt={articleImage.alt} width={articleImage.width} height={articleImage.height} fetchpriority="high" decoding="async" /></picture>}
     <header class="article-header">
       <p class="eyebrow">
         {isAdvertorial ? <><a href="/editorials">ADVERTORIAL</a> · {post.data.category}</> : <a href="/insights">{post.data.category}</a>}
@@ -78,30 +79,26 @@ const articleSchema = {
         </p>
       </aside>
     )}
-    {!heroBeforeTitle && <img class="article-image" src={articleImage.src} alt={articleImage.alt} />}
+    {!heroBeforeTitle && <img class="article-image" src={articleImage.src} alt={articleImage.alt} fetchpriority="high" decoding="async" />}
     {post.data.takeaways && <section class="at-a-glance" aria-labelledby="glance-title"><p class="eyebrow" id="glance-title">At a glance</p><ul>{post.data.takeaways.map(item => <li><BrandText text={item} /></li>)}</ul></section>}
     <div class="article-reading">
-    {toc.length > 0 && <details class="mobile-toc contents-nav"><summary>In this article</summary><nav aria-label="Article contents">{toc.map(item => <a href={`#${item.id}`}>{item.label}</a>)}{post.data.slug === "should-your-budget-be-based-on-your-ambitious-sales-target" && <a href="/downloads/murtaza-insights-budget-review-scorecard-v1.1.pdf" download style="background:#f5f0fb;color:#54249b;border-left:3px solid #7447d7;padding:.65rem;font-weight:700;text-decoration:underline;overflow-wrap:anywhere">Download Free Scorecard (PDF)</a>}</nav></details>}
+    {toc.length > 0 && <details class="mobile-toc contents-nav"><summary>In this article</summary><nav aria-label="Article contents">{toc.map(item => <a href={`#${item.id}`}>{item.label}</a>)}{post.data.slug === "should-your-budget-be-based-on-your-ambitious-sales-target" && <a href="/downloads/murtaza-insights-budget-review-scorecard-v1.1.pdf" download style="background:#f5f0fb;color:#54249b;border-left:3px solid #7447d7;padding:.65rem;font-weight:700;text-decoration:underline;overflow-wrap:anywhere">Download Free Scorecard (PDF)</a><a href="/budget-review-scorecard/">View Free Scorecard</a>}</nav></details>}
     <div class:list={["article-grid", { "article-grid-no-toc": !toc.length }]}>
-      {toc.length > 0 && <aside class="article-toc contents-nav"><p>In this article</p><nav aria-label="Article contents">{toc.map(item => <a href={`#${item.id}`}>{item.label}</a>)}{post.data.slug === "should-your-budget-be-based-on-your-ambitious-sales-target" && <a href="/downloads/murtaza-insights-budget-review-scorecard-v1.1.pdf" download style="background:#f5f0fb;color:#54249b;border-left:3px solid #7447d7;padding:.65rem;font-weight:700;text-decoration:underline;overflow-wrap:anywhere">Download Free Scorecard (PDF)</a>}</nav></aside>}
+      {toc.length > 0 && <aside class="article-toc contents-nav"><p>In this article</p><nav aria-label="Article contents">{toc.map(item => <a href={`#${item.id}`}>{item.label}</a>)}{post.data.slug === "should-your-budget-be-based-on-your-ambitious-sales-target" && <a href="/downloads/murtaza-insights-budget-review-scorecard-v1.1.pdf" download style="background:#f5f0fb;color:#54249b;border-left:3px solid #7447d7;padding:.65rem;font-weight:700;text-decoration:underline;overflow-wrap:anywhere">Download Free Scorecard (PDF)</a><a href="/budget-review-scorecard/">View Free Scorecard</a>}</nav></aside>}
       <div class="prose"><Content />
     <ArticleSources sources={post.data.sources} title={post.data.sourcesTitle} />
-    <div class="article-actions">
-      {!post.data.bodyHasInvitation && <p class="assignment-invitation">{assignmentInvitation}</p>}
-      <p class="primary-article-action"><a class="button" href={post.data.assignmentUrl ?? "https://forms.gle/AWvix79y4bZUg7rQ6"} target={post.data.assignmentUrl ? undefined : "_blank"} rel={post.data.assignmentUrl ? undefined : "noopener noreferrer"}>Discuss an Assignment</a></p>
-      {post.data.assignmentUrl && <WhatsAppAlerts topic="Updates" />}
-      <ContentEngagement title={post.data.title} commentTitle={post.data.title} url={pageUrl} shareImage={articleImage.src} commentBeforeLegal={Boolean(post.data.assignmentUrl)} class="article-engagement" />
-      {!post.data.assignmentUrl && <WhatsAppAlerts topic="Updates" />}
-    </div>
+
       </div>
     </div>
     </div>
+    <div class="mi-article-end mi-footer"><Fragment set:html={defaultActions(Astro.url.pathname)} /></div>
     <RelatedArticles currentSlug={post.data.slug} category={post.data.category} />
-    <div class="author-note"><img src="/images/murtaza-saeed-profile-web.jpg" alt="Murtaza Saeed" width="72" height="72" /><p>Written by <strong>Murtaza Saeed</strong><br /><span>Business, Management & Systems Insights</span></p><a class="button author-insights" href="/insights/">More Insights</a></div>
+    <div class="author-note"><img src="/images/murtaza-saeed-profile-web.jpg" alt="Murtaza Saeed" width="72" height="72" /><p>Written by <strong>Murtaza Saeed</strong><br /><span>Independent Remote Business Advisor & Commentator</span></p><a class="button author-insights" href="/insights/">More Insights</a></div>
     {isAdvertorial && <div class="article-view-all"><a class="button" href={archiveHref}>{archiveLabel}</a></div>}
   </article>
   <style>
     .article-hero-first { display: block; width: min(900px, 100%); height: auto; margin: 0 auto 2rem; }
+    .article-hero-first img { display: block; width: 100%; height: auto; }
   </style>
   <script>
     import { initSectionNavigation } from '../scripts/section-navigation';
