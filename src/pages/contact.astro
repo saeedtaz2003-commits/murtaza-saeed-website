@@ -1,10 +1,6 @@
 ---
-import Base from '../layouts/Base.astro';
+import ApprovedPage from '../layouts/ApprovedPage.astro';
+import page from '../approved/contact.json';
+
 ---
-<Base title="Contact | Murtaza Saeed" description="Contact Murtaza Saeed with general enquiries, business questions or article feedback.">
-  <section class="page-head wrap contact-intro"><p class="eyebrow">Contact</p><h1>Let’s start with the purpose.</h1><p>For general enquiries, business questions or article feedback, the enquiry form is the simplest way to reach me.</p></section>
-  <section class="contact-banner wrap" aria-label="Let’s Connect">
-    <img src="/images/lets-connect-approved.png" width="2172" height="724" alt="Let’s Connect — a purple and white connected globe" fetchpriority="high" />
-  </section>
-  <section class="contact-box wrap"><div><h2>Professional enquiries</h2><p>Please include a short description of your enquiry and any relevant timing.</p></div><div class="contact-actions"><a class="button" href="https://forms.gle/fuxojyrnrGqMye2E9" target="_blank" rel="noopener noreferrer">Send an Enquiry</a></div></section>
-</Base>
+<ApprovedPage page={page}></ApprovedPage>

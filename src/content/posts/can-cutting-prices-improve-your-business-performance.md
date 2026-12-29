@@ -114,10 +114,6 @@ Where practical, trial a price change on a limited scale and measure contributio
 
 Can lower spend per customer mean higher profit? Yes, when the extra volume is genuine, capacity can absorb it and the additional working-capital requirement is manageable. Simbisa shows that it can happen without establishing which factors drove the result. Treat a price cut as an investment in demand: establish the return you need before you decide, and measure whether you get it.
 
-## Work with me
-
-If sales are growing but margins are under pressure, I can help identify where profitability is being gained or lost. Through selected remote Business Performance Review assignments, I examine pricing, customer demand, contribution margins, capacity utilisation and distribution economics together.
-
 
 <details class="article-sources" id="sources-references">
 <summary><strong>Source Documents</strong></summary>

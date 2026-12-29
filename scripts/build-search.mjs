@@ -16,8 +16,8 @@ async function walk(dir) {
   if (file.isDirectory()) await walk(full);
   else if (file.name === 'index.html') {
    const url = '/' + path.relative('dist', dir).split(path.sep).filter(Boolean).join('/') + '/';
-   if (url === '//') continue;
-   if (['/search/', '/articles/', '/technology/', '/business-finance/', '/editorials/', '/advertorials/'].includes(url)) continue;
+   const pageUrl = url === '//' ? '/' : url;
+   if (['/privacy-policy/','/pro-bono/','/the-lighter-side/domain-name-mistake/','/search/', '/articles/', '/technology/', '/business-finance/', '/editorials/', '/advertorials/'].includes(url)) continue;
    const html = await readFile(full, 'utf8');
    if (/http-equiv="refresh"/.test(html)) continue;
    const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? '';
@@ -27,10 +27,12 @@ async function walk(dir) {
    const landing = find(root, node => hasClass(node,'funny-share-landing'))[0];
    const header = find(root, node => hasClass(node,'article-header'))[0];
    if (prose && header) {
-    entries.push({url,title,text:decode(`${header ? text(header) : ''} ${text(prose)}`).replace(/\s+/g,' ').trim()});
+    entries.push({url:pageUrl,title,text:decode(`${header ? text(header) : ''} ${text(prose)}`).replace(/\s+/g,' ').trim()});
    } else if (landing) {
-    const paragraphs = (landing.children ?? []).filter(node => node.name === 'p').slice(0,2);
-    entries.push({url,title,text:decode(paragraphs.map(text).join(' ')).replace(/\s+/g,' ').trim()});
+    const paragraphs = (landing.children ?? []).filter(node => node.name === 'p' || hasClass(node,'papss-permalink-copy')).slice(0,4);
+    entries.push({url:pageUrl,title,text:decode(paragraphs.map(text).join(' ')).replace(/\s+/g,' ').trim()});
+   } else if (main && ['/', '/about/', '/in-depth-profile/', '/work-with-me/', '/insights/', '/free-resources/', '/budget-review-scorecard/', '/the-lighter-side/', '/contact/'].includes(pageUrl)) {
+     entries.push({url:pageUrl,title,text:plain(main)});
    }
   }
  }

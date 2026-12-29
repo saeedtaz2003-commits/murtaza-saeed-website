@@ -1,0 +1,56 @@
+[
+  {
+    "key": "home",
+    "route": "/",
+    "source": "MI_Homepage_Prototype_V20.html",
+    "sha256": "040174f2df71464cea240eae7e4bf7ecea7cfba5ca8b774fc72cd8e6ba8b038a"
+  },
+  {
+    "key": "about",
+    "route": "/about/",
+    "source": "MI_About_Me_Prototype_V7.html",
+    "sha256": "01e7adee1ba5702b82715c07e05acbd0d4419cfed4220d3ab02cc991069dc2be"
+  },
+  {
+    "key": "experience",
+    "route": "/in-depth-profile/",
+    "source": "MI_Experience_Prototype_V9.html",
+    "sha256": "0fee61c0f48a6069711d8a7de7e789ec7205e7734e97ee376540fc4f0408ea0d"
+  },
+  {
+    "key": "assignments",
+    "route": "/work-with-me/",
+    "source": "MI_Assignments_Prototype_V3.html",
+    "sha256": "b9801c9437e9768add01964289fe2dffc5f547efba424b8f4fcbec1597854aac"
+  },
+  {
+    "key": "insights",
+    "route": "/insights/",
+    "source": "MI_Insights_Prototype_V2.html",
+    "sha256": "38795545ec05fcfc02fe1abc1b63b11c5478d895d69e7abc4ece969224f5ba5b"
+  },
+  {
+    "key": "resources",
+    "route": "/free-resources/",
+    "source": "MI_Free_Resources_Prototype_V1.html",
+    "sha256": "8bf8e43121f8f8bedb4f29b6646521a7df814b486a692e69e991c8d65f32b246"
+  },
+  {
+    "key": "scorecard",
+    "route": "/budget-review-scorecard/",
+    "source": "MI_Boardroom_Budget_Review_Scorecard_Prototype_V1.html",
+    "sha256": "e7ab75309ba20bee091766d3be1c5b3fadb5a815c7745ede0413d7d2a30425e3"
+  },
+  {
+    "key": "bizbuzz",
+    "route": "/the-lighter-side/",
+    "source": "MI_Biz_Buzz_Prototype_V8.html",
+    "sha256": "f95ff963edbd5578c0ed64d1c19fba0a3f95e5a6b1532e278fdd27d0a804a0e2"
+  },
+  {
+    "key": "contact",
+    "route": "/contact/",
+    "source": "MI_Contact_Prototype_V3.html",
+    "sha256": "9a4236fba357834faad0c121a02bc91289c4cdb4766f0a8b5b9717ab9a33ed2f"
+  }
+]

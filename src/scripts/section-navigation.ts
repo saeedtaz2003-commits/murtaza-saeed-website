@@ -1,6 +1,6 @@
 /** Shared heading alignment for desktop contents and the Profile contents menus. */
 export function initSectionNavigation(selector: string, stickyContents?: string) {
-  const header = document.querySelector<HTMLElement>('.site-header');
+  const header = document.querySelector<HTMLElement>('.site-header, .mi-approved-header');
   const offset = () => {
     const contents = stickyContents ? document.querySelector<HTMLElement>(stickyContents) : null;
     const summary = contents && getComputedStyle(contents).display !== 'none'

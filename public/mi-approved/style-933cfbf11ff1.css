@@ -1,0 +1,19 @@
+
+.page-engagement{padding:0 0 34px;text-align:center}
+.share-actions{display:flex;justify-content:center;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.share-actions .button{min-width:138px;min-height:48px}
+.share-control{position:relative;margin:0;max-width:100%}
+.share-control summary{cursor:pointer;list-style:none}
+.share-control summary::-webkit-details-marker{display:none}
+.share-control[open] summary{background:var(--wash)}
+.share-panel{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:min(320px,calc(100vw - 48px));z-index:12;padding:18px;background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:0 8px 26px #101d3820;text-align:left}
+.share-label{font-weight:750;color:var(--navy);margin:0 0 9px;font-size:16px}
+.share-options{display:flex;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:0 0 12px;margin-bottom:13px;font-size:15px;font-weight:650}
+.share-panel label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+.copy-row{display:flex;gap:6px;min-width:0}
+.copy-row input{font:14px system-ui;min-width:0;flex:1;padding:9px;border:1px solid #b9a7e7;border-radius:5px;color:var(--navy)}
+.copy-button{font:650 14px system-ui;background:var(--deep);color:white;border:0;border-radius:5px;padding:8px 11px;cursor:pointer}
+.copy-button:hover{background:var(--navy)}
+.copy-feedback{margin:8px 0 0;line-height:1.4;color:var(--muted);font-size:13px}
+@media(max-width:760px){.page-engagement{padding-bottom:27px}.share-actions{gap:10px}.share-control{position:static}.share-actions{position:relative}.share-panel{top:calc(100% + 6px);left:50%}.share-actions .button{min-width:120px}}
+@media print{.page-engagement{display:none}}

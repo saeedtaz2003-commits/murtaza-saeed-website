@@ -1,0 +1,13 @@
+.mi-privacy-controls{margin:0 auto;max-width:1120px;padding:.7rem 1rem;font:inherit;font-size:.92rem;color:#222}
+.mi-privacy-controls[hidden],.mi-privacy-controls [hidden]{display:none!important}
+#mi-consent-prompt{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:.85rem 1rem;background:#f4f1f8;border:1px solid #d2c9df;border-radius:6px}
+.mi-consent-copy p{margin:.3rem 0 0;line-height:1.45}
+.mi-consent-buttons{display:flex;gap:.6rem;flex-wrap:wrap;flex-shrink:0}
+.mi-consent-buttons button,.mi-privacy-buttons button{font:inherit;font-weight:600;line-height:1.25;min-height:44px;padding:.55rem .85rem;border:1px solid #544168;color:#33234a;background:#fff;border-radius:5px;cursor:pointer}
+.mi-consent-buttons button:hover,.mi-privacy-buttons button:hover{background:#eee8f5}
+.mi-consent-buttons button:focus-visible,.mi-privacy-buttons button:focus-visible{outline:3px solid #76549d;outline-offset:3px}
+#mi-owner-indicator,#mi-privacy-notice{margin:0;padding:.4rem 0;color:#554063}
+.mi-privacy-buttons{display:flex;gap:.6rem;flex-wrap:wrap;margin:.5rem 0 1rem}
+@media(max-width:700px){#mi-consent-prompt{align-items:stretch;flex-direction:column;gap:.7rem}.mi-consent-buttons button{flex:1}.mi-privacy-controls{padding:.6rem .8rem}}
+.mi-consent-buttons button:disabled,.mi-privacy-buttons button:disabled{opacity:.48;cursor:not-allowed;background:#f3f3f3}
+#analytics-choices,#browser-exclusion{scroll-margin-top:7rem}

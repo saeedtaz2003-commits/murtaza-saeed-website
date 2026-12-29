@@ -1,0 +1,22 @@
+/* WR-S03: use the approved Biz Buzz compact outlined controls throughout normal page endings. */
+body .page-engagement .engagement-link{min-width:0!important;min-height:44px!important;gap:8px!important;padding:9px 13px!important;background:#faf8fd!important;border:1px solid #d8cbe8!important;border-radius:9px!important;color:#4e2e9b!important;font:600 15px/1.15 Inter,system-ui,sans-serif!important}
+body .page-engagement .engagement-link .engagement-icon{width:18px!important;height:18px!important;flex:0 0 18px!important;display:inline-block!important}
+body .page-engagement .engagement-link:hover,body .page-engagement .engagement-link:focus-visible,body .page-engagement .share-control[open] .engagement-link{background:#eee8fa!important;color:#4e2e9b!important}
+body .page-engagement .share-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+body .page-engagement .share-panel{box-sizing:border-box;width:min(340px,calc(100vw - 40px))!important;max-width:100%!important;background:#fff!important;color:#101d38!important;z-index:30}
+body .page-engagement .share-options a{color:#4e2e9b!important;font-size:15px!important;text-decoration:underline}
+body .page-engagement .share-panel input{min-width:0}
+/* WR-S04: the header remains at its original point in normal page flow and sticks once reached. */
+body > .mi-approved-header,body > .site-header{position:sticky!important;top:0!important;z-index:100!important;background:#fff!important}
+html{scroll-padding-top:calc(var(--mi-sticky-height,100px) + 12px)!important}
+body .cap-section{scroll-margin-top:8px!important}
+#content .article-toc{top:calc(var(--mi-sticky-height,100px) + 12px)!important;max-height:calc(100dvh - var(--mi-sticky-height,100px) - 24px)!important}
+#content .mobile-toc{top:calc(var(--mi-sticky-height,84px) + 8px)!important}
+#content .article .prose :is(h2,h3)[id]{scroll-margin-top:8px!important}
+@media(max-width:760px){#content .article .prose :is(h2,h3)[id]{scroll-margin-top:60px!important}body > .mi-approved-header .mobile-nav nav,body > .site-header .mobile-nav nav{max-height:calc(100dvh - var(--mi-sticky-height,84px) - 16px);overflow:auto}}
+/* WR-S05: immediate count and deliberate search action, leaving live filtering intact. */
+#insights-controls #insights-count{font-size:15px!important;font-weight:650;margin:10px 0 0!important;color:#374151}
+#insights-submit{background:#4e2e9b;color:white;font-weight:650;border:1px solid #4e2e9b;border-radius:7px;padding:10px 18px;min-height:44px;font-size:16px;cursor:pointer}
+#insights-submit:hover{background:#38206f}
+#insights-grid{margin-top:16px}
+@media(max-width:640px){.insights-search-row input{flex-basis:100%!important}#insights-submit,#insights-reset{flex:1}}

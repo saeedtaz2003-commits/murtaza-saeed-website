@@ -3,7 +3,7 @@ const { inputId = "search-query", page = false } = Astro.props;
 ---
   <div data-site-search data-search-page={page}><form class="search-form" action="/search" role="search">
    <label class="sr-only" for={inputId}>Search the website</label>
-   <input id={inputId} name="q" type="search" placeholder="Search articles and memes" required />
+   <input id={inputId} name="q" type="search" placeholder="Search articles, resources and pages" required />
    <button class="button" type="submit">Search</button>
   </form>
   <p data-search-status role="status">Enter a word or phrase to search the website.</p>

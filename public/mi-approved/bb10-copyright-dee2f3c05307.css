@@ -1,0 +1,7 @@
+
+#content .content-engagement .engagement-legal-row :is(.engagement-copyright-year,.engagement-policy),
+#content .content-engagement .engagement-legal-row :is(.engagement-copyright-year,.engagement-policy) :is(a,span,em),
+.footer-legal, .footer-legal :is(a,span,em) {font-size:14px!important;font-weight:400!important;line-height:1.35!important;vertical-align:baseline!important;}
+#content .content-engagement .engagement-legal-row,.footer-legal {align-items:baseline!important;}
+.engagement-copyright-year em,.footer-legal em {font-style:italic!important;}
+.engagement-policy a,.footer-legal a {text-decoration:underline!important;}

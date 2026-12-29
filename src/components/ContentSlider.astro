@@ -4,6 +4,7 @@ import MemeReferences from './MemeReferences.astro';
 import ContentEngagement from './ContentEngagement.astro';
 import { italicizeBrandHtml } from '../utils/brand-format.mjs';
 import WhatsAppAlerts from './WhatsAppAlerts.astro';
+import approvedActionFooter from '../approved/bb-action-footer.html?raw';
 import { commentsFormFor } from '../data/comments';
 const newest = [...items].sort((a,b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''))[0];
 const openingId = newest?.id;
@@ -29,7 +30,7 @@ const shareState = (item: typeof items[number]) => {
     url: absoluteUrl,
     native: tagged('native_share'),
     copy: tagged('copy_link'),
-    comment: commentsFormFor(title),
+    comment: commentsFormFor(title + " — " + absoluteUrl),
     article: item.id === 'papss-kenya-nigeria-shortcut' ? '' : item.destinationUrl ?? '',
     articleLabel: item.ctaLabel ?? 'Read the Article',
     facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(tagged('facebook'))}`,
@@ -128,8 +129,7 @@ const formatPosted = (date?: string) => date
             </article>
           ))}
           {initialItem && <div class="funny-action-footer" data-shared-action-footer>
-            <ContentEngagement title={initialItem.commentaryTitle ?? initialItem.title} commentTitle={initialItem.commentaryTitle ?? initialItem.title} url={funnyBizzShareUrl(initialItem.id)} shareImage={initialItem.image} class="funny-engagement" articleUrl={initialItem.id === 'papss-kenya-nigeria-shortcut' ? undefined : initialItem.destinationUrl} articleLabel={initialItem.ctaLabel ?? 'Read the Article'} />
-            {!homepage && <WhatsAppAlerts topic="Biz Buzz" compact />}
+            <Fragment set:html={approvedActionFooter} />
           </div>}
         </div>
       </div>
@@ -244,7 +244,7 @@ const formatPosted = (date?: string) => date
         if (text instanceof HTMLElement) text.scrollTop = 0;
         updateStickyMedia();
         const headerHeight = document.querySelector('.site-header')?.getBoundingClientRect().height ?? 84;
-        const mobile = window.matchMedia('(max-width: 760px)').matches;
+        const mobile = window.matchMedia('(max-width: 1179px)').matches;
         const mediaHeight = mobile && !carousel.classList.contains('media-exceeds-viewport') ? carousel.querySelector('.funny-viewer-media')?.getBoundingClientRect().height ?? 0 : 0;
         const visibleTop = headerHeight + mediaHeight + (mobile ? 20 : 12);
         if (!mobile) commentaryViewport.scrollTo({ top: 0, behavior: 'smooth' });
@@ -270,7 +270,12 @@ const formatPosted = (date?: string) => date
         const article = engagement.querySelector('.engagement-article');
         if (article instanceof HTMLAnchorElement) {
           article.hidden = !state.article;
-          if (state.article) article.href = state.article;
+          if (state.article) {
+            article.href = state.article;
+            const host = new URL(article.href).hostname;
+            if (/(^|\.)facebook\.com$|(^|\.)fb\.com$|(^|\.)fb\.watch$/.test(host)) { article.target = '_blank'; article.rel = 'noopener noreferrer'; }
+            else { article.removeAttribute('target'); article.removeAttribute('rel'); }
+          }
           const label = article.querySelector('[data-article-label]');
           if (label) label.textContent = state.articleLabel;
         }

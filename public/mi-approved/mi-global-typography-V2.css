@@ -1,0 +1,35 @@
+/* MI global typography and shared page-ending styles V2 — shared by all pages */
+:root{--mi-font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--mi-body:17px;--mi-intro:18px;--mi-h1:clamp(32px,3.7vw,52px);--mi-h2:clamp(25px,2.35vw,34px);--mi-h3:21px;--mi-h4:19px;--mi-ink:#374151;--mi-link:#4e2e9b}
+@media(max-width:760px){:root{--mi-body:16px;--mi-intro:17px;--mi-h1:32px;--mi-h2:25px;--mi-h3:20px;--mi-h4:18px}}
+body{font-family:var(--mi-font)!important;font-size:var(--mi-body)!important;line-height:1.6!important;color:var(--mi-ink)}
+body :is(h1,h2,h3,h4,h5){font-family:var(--mi-font)!important;color:var(--navy);font-weight:750!important;line-height:1.2!important;letter-spacing:-.025em!important;margin-bottom:12px!important}
+body h1{font-size:var(--mi-h1)!important}body h2{font-size:var(--mi-h2)!important}body h3{font-size:var(--mi-h3)!important}body h4{font-size:var(--mi-h4)!important}body h5{font-size:17px!important}
+main :is(p,li){font-size:var(--mi-body);line-height:1.6!important}main p{margin-bottom:1rem}main p:last-child{margin-bottom:0}
+body .hero-text p:not(.lead):not(.eyebrow),body .exp-hero .intro{font-size:var(--mi-intro)!important;line-height:1.6!important}
+body .lead{font-size:clamp(19px,1.7vw,22px)!important;line-height:1.4!important;font-weight:600!important}
+body :is(.section-heading p,.tool p,.resource-list,.resource-related p:last-child,.thinking-question,.case-detail p,.case-detail li,.case-detail .lesson,.about-chapter p){font-size:var(--mi-body)!important}
+body :is(.credential .small,.employer p,.portrait span,.cap-list,.case .case-summary,.cap-top p,.cap-card span,.era p){font-size:16px!important;line-height:1.6!important}
+body :is(.employer-years,.context,.case-context,.era .date,.metric span,.cap-card .jump,.case-back,.whatsapp-helper,.footer-alert .sub){font-size:15px!important;line-height:1.6!important}
+body .credential h2{font-size:var(--mi-h3)!important}body .cap-card strong{font-size:var(--mi-h3)!important;line-height:1.3!important}
+body .art-tagline-title{font-size:var(--mi-h3)!important;font-weight:700}body .art-tagline-subtitle{font-size:var(--mi-intro)!important;font-weight:600}body .art-ai-disclosure{font-size:14px!important;line-height:1.5!important}
+body :is(button,input,select,textarea,summary){font-family:var(--mi-font)!important}body :is(.button,.challenge-link,.case summary){font-size:16px!important;font-weight:700!important;line-height:1.35!important}body .desktop-nav a{font-size:15px!important;font-weight:700!important}body .mobile-nav nav a{font-size:16px!important;font-weight:650!important}
+a{text-underline-offset:.18em;text-decoration-thickness:1px}main a:not(.button):not(.challenge-link){color:var(--mi-link)}
+body footer,body footer :is(p,a,.sub,.footer-legal,.footer-disclaimer){font-size:14px!important;line-height:1.6!important}body footer .footer-alert .sub{font-size:15px!important}body footer .footer-identity strong{font-size:17px!important}
+body .mi-footer{padding:0;background:transparent;color:var(--mi-ink)}.mi-footer .footer-info{background:var(--navy);color:#e6ebf5;padding:30px 0 23px}.mi-footer .footer-info a{color:#eee6ff}.mi-footer .quiet-assignment{padding:32px 0}.mi-footer .challenge-invite h2{font-size:clamp(22px,2vw,26px)!important}.mi-footer .challenge-invite p{font-size:var(--mi-body)!important;line-height:1.6!important}.mi-footer .challenge-link{color:white!important;font-size:16px!important;line-height:1.35!important}
+.mi-footer .page-engagement{padding:18px 0 24px}.mi-footer .share-actions{border:0;padding:0;gap:10px;align-items:center}.mi-footer .engagement-link,.mi-footer .share-control[open] .engagement-link{font-size:15px!important;font-weight:600;line-height:1.4!important;color:var(--deep);background:#f5f0fc;border:1px solid #cfc1e8;border-radius:7px;padding:9px 14px;min-height:44px;text-decoration:none}.mi-footer .share-panel a{color:var(--deep)}.mi-footer .share-panel{top:calc(100% + 8px)!important;bottom:auto;color:var(--mi-ink)}.mi-footer .copy-feedback{color:var(--mi-ink)}.mi-footer .copy-status{text-align:center;margin:8px 0 0}.mi-footer .copy-status:empty{display:none}.mi-footer .comment-source{font-size:14px!important;text-align:center;margin:8px 0 0}.mi-footer .comment-source[hidden]{display:none}.mi-footer .comment-source a{color:var(--deep)}
+@media print{.mi-footer .quiet-assignment,.mi-footer .page-engagement{display:none}}
+
+/* V2: approved global layout and final footer order. */
+body .exp-hero h1{font-size:var(--mi-h1)!important}
+body .exp-hero .subtitle{font-size:clamp(19px,1.7vw,22px)!important;line-height:1.4!important}
+body main .actions{justify-content:center!important;align-items:center;flex-wrap:wrap}
+body main .actions .button{max-width:100%}
+body main .more-link,body main .case-back{display:block;text-align:center;text-decoration:underline;text-underline-offset:.18em}
+body main .more-link{margin-inline:auto;width:fit-content;max-width:100%}
+body main .case-back{width:fit-content;max-width:100%;margin-inline:auto}
+body .mi-footer .page-engagement{padding:18px 0 12px}
+body .mi-footer .share-actions{padding:12px 0 0;border-top:1px solid var(--line);justify-content:center;flex-wrap:wrap}
+body .mi-footer .share-panel{max-width:100%;overflow-wrap:anywhere}
+body .mi-footer .comment-source{overflow-wrap:anywhere}
+body .mi-footer .engagement-link:focus-visible,body .mi-footer .challenge-link:focus-visible{outline:3px solid #9567e5;outline-offset:3px}
+@media(max-width:760px){body main .actions .button{flex:0 1 auto}body .mi-footer .share-actions{gap:8px}body .mi-footer .quiet-assignment{padding:26px 0 30px}}

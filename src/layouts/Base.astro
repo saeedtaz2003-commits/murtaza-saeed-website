@@ -1,4 +1,5 @@
 ---
+import AnalyticsPrivacy from "../components/AnalyticsPrivacy.astro";
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
@@ -30,8 +31,12 @@ import '../styles/oct14-biz-buzz.css';
 import '../styles/oct15-footer-biz-buzz.css';
 import '../styles/engagement-controls-v2.css';
 import '../styles/biz-buzz-action-footer.css';
-const { title = 'Murtaza Saeed | Business, Management & Systems Insights', description = 'Independent business, management and systems commentary by Murtaza Saeed, shaped by more than 35 years of professional experience.', image = '/images/murtaza-insights-full-logo-canonical.png', type = 'website', jsonLd, noindex = false } = Astro.props;
+const { title = 'Murtaza Insights | Thinking Beyond the Obvious', description = 'Independent business problem-solving and commentary by Murtaza Saeed, informed by more than 35 years of executive experience.', image = '/images/murtaza-insights-full-logo-canonical.png', type = 'website', jsonLd, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const releaseBuild = process.env.MI_RELEASE_BUILD === '1';
+const excluded = new Set(['/404/', '/search/', '/privacy-policy/', '/pro-bono/', '/articles/', '/business-finance/', '/technology/', '/editorials/', '/advertorials/', '/the-lighter-side/domain-name-mistake/']);
+const robots = releaseBuild ? (noindex || excluded.has(canonical.pathname) ? 'noindex,follow' : 'index,follow') : 'noindex,nofollow';
+const actionTracking = releaseBuild && process.env.MI_ANALYTICS_APPROVED === '1';
 const socialImage = new URL(image, Astro.site);
 const { imageAlt, imageWidth, imageHeight, socialTitle = title, socialDescription = description } = Astro.props;
 const socialPath = socialImage.pathname.toLowerCase();
@@ -46,27 +51,15 @@ const socialImageType = socialPath.endsWith('.webp')
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- MI Google tag: GA4 destination G-9LRVESXQHH is managed in this container. -->
-    <script is:inline>
-      if (location.hostname === 'murtazainsights.com' || location.hostname === 'www.murtazainsights.com') {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){ window.dataLayer.push(arguments); }
-        window.gtag = gtag;
-        gtag('js', new Date());
-        const googleTag = document.createElement('script');
-        googleTag.async = true;
-        googleTag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-P5G5SQVP';
-        document.head.appendChild(googleTag);
-      }
-    </script>
     <meta name="p:domain_verify" content="26e206f889f087993b24c53d31e56240" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Murtaza Insights" />
     <meta property="og:title" content={socialTitle} />
     <meta property="og:description" content={socialDescription} />
     <meta property="og:url" content={canonical} />
@@ -83,15 +76,22 @@ const socialImageType = socialPath.endsWith('.webp')
     {imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
-  </head>
+  <link rel="stylesheet" href="/mi-approved/legacy-shell.css" />
+<link rel="stylesheet" href="/mi-approved/mi-global-typography-V2.css" />
+<link rel="stylesheet" href="/mi-approved/mi-standard-footer.css" />
+<link rel="stylesheet" href="/mi-approved/wr-review-v2.css" />
+<link rel="stylesheet" href="/mi-approved/wr-review-v3.css" />
+<link rel="stylesheet" href="/mi-approved/wr-review-v4.css" />
+</head>
   <body>
+{!releaseBuild && <div class="review">Private website review · Not published · Subscriptions inactive</div>}
     <a class="skip" href="#content">Skip to content</a>
     <Header />
-    <main id="content"><slot /></main>
-    <Footer />
-    <script>
-      import '../scripts/analytics-actions';
-    </script>
+    <AnalyticsPrivacy review={!releaseBuild} enabled={actionTracking} />
+<main id="content"><slot /></main>
+    <Footer noActions={Astro.props.articleEnd} />
+    <script is:inline src="/mi-approved/shared-actions.js"></script>
+    {actionTracking && <script is:inline src="/mi-approved/release-analytics.js"></script>}
     <script>
       document.querySelectorAll('[data-content-share]').forEach((container) => {
         if (!(container instanceof HTMLElement) || container.dataset.shareReady === 'true') return;

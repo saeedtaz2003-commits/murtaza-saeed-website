@@ -1,0 +1,44 @@
+
+/* H02: readability on light backgrounds; preserve white/light text on dark backgrounds. */
+:root{--muted:#374151;--ink:#374151}
+body{font-size:17px;line-height:1.6}
+main p,main li{line-height:1.6}
+.hero-text p:not(.eyebrow):not(.lead),.exp-hero .intro{font-size:18px;line-height:1.6}
+.section-heading p,.tool p,.resource-list,.resource-related p:last-child,.thinking-question,.challenge-invite p{font-size:17px;line-height:1.6}
+.credential .small,.employer p,.portrait span,.cap-list,.case .case-summary,.cap-top p,.cap-card span,.era p{font-size:16px;line-height:1.6}
+.employer .employer-years,.context,.case .case-context,.era .date,.metric span{font-size:15px;line-height:1.6}
+.employer .employer-years{font-weight:650;color:var(--muted);margin:-2px 0 8px}
+.credential .small{color:var(--muted)}
+.case-detail p,.case-detail li,.case-detail .lesson{font-size:17px;line-height:1.6}
+.cap-card .jump,.case-back{font-size:15px;line-height:1.6}
+.resource-opt-in .whatsapp-helper,.footer-alert .sub{font-size:15px;line-height:1.6}
+footer,footer p,footer .sub,footer a,footer .footer-legal,footer .footer-disclaimer{font-size:14px;line-height:1.6}
+footer .footer-alert .sub{font-size:15px;line-height:1.6}
+footer .footer-identity p:last-child,footer .footer-alert .sub,footer .footer-disclaimer{color:#e1e7f0}
+/* H08/H09: one strong action, followed by quiet text links. */
+.challenge-link{display:inline-flex;align-items:center;justify-content:center;background:var(--deep);border:1px solid var(--deep);color:#fff;border-radius:7px;padding:12px 22px;min-height:48px;min-width:144px;text-decoration:none;font-weight:700;font-size:16px;line-height:1.35}
+.challenge-link:hover,.challenge-link:focus-visible{background:var(--navy);border-color:var(--navy);color:#fff}
+.quiet-assignment{padding-bottom:22px}
+.page-engagement{padding:0 0 30px}
+.share-actions{position:relative;gap:24px;align-items:center;border-top:1px solid var(--line);max-width:760px;padding-top:12px;margin:0 auto}
+.share-control{position:static}
+.engagement-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:6px 9px;font-size:15px;line-height:1.4;color:var(--muted);font-weight:600;text-decoration:none;background:transparent;border:0;border-radius:4px;cursor:pointer}
+.engagement-link:hover,.engagement-link:focus-visible{color:var(--deep);text-decoration:underline;text-underline-offset:.18em}
+.share-control[open] .engagement-link{background:transparent;color:var(--deep);text-decoration:underline}
+.engagement-icon{width:17px;height:17px;flex:0 0 17px}
+.share-control .share-panel{left:50%;top:calc(100% + 4px);width:min(320px,100%);max-width:100%}
+.share-panel .share-label{font-size:16px;line-height:1.6}
+.share-panel label,.copy-feedback{font-size:14px;line-height:1.6}
+@media(max-width:760px){
+ body{font-size:16px;line-height:1.6}
+ .hero-text p:not(.eyebrow):not(.lead),.exp-hero .intro{font-size:17px;line-height:1.6}
+ .section-heading p,.tool p,.resource-list,.resource-related p:last-child,.thinking-question,.challenge-invite p,.case-detail p,.case-detail li,.case-detail .lesson{font-size:16px;line-height:1.6}
+ .cap-card span,.cap-card .jump,.case-back,.era p,.metric span{font-size:16px;line-height:1.6}
+ .resource-opt-in .whatsapp-helper{font-size:15px;line-height:1.6}
+ .quiet-assignment{padding-bottom:18px}
+ .share-actions{gap:16px;padding-top:10px}
+}
+@media(max-width:540px){.cap-grid{grid-template-columns:1fr}.cap-card{min-height:0}}
+@media print{.page-engagement{display:none}}
+
+.forthcoming-note{margin:12px 0 0;line-height:1.6}

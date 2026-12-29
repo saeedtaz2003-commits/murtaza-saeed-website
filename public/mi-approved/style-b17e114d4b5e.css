@@ -1,0 +1,11 @@
+
+/* Insight Sphere: approved gold artwork title is retained. The display crop excludes the original baked-in caption; original image is unchanged. */
+.about-hero .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
+.insight-art{margin:0;justify-self:center;width:100%;max-width:510px;min-width:0}
+.insight-art-crop{width:100%;aspect-ratio:1254 / 1086;overflow:hidden;border-radius:10px;border:1px solid var(--line);box-shadow:0 12px 30px #25315014}
+.insight-art-crop img{display:block;width:100%;height:auto;max-width:none;border:0;border-radius:0;box-shadow:none;object-fit:contain}
+.insight-art-caption{margin:12px 0 0;text-align:center;line-height:1.45;color:var(--navy);font-style:normal}
+.art-tagline-title{display:block;font-size:clamp(19px,2vw,23px);font-weight:700}
+.art-tagline-subtitle{display:block;font-size:clamp(16px,1.6vw,18px);font-weight:600;margin-top:2px}
+.art-ai-disclosure{display:block;font-size:14px;color:var(--muted);font-weight:400;margin-top:7px;line-height:1.5}
+@media(max-width:760px){.about-hero .hero-grid{grid-template-columns:minmax(0,1fr);gap:24px}.insight-art{max-width:510px;margin:0 auto}.art-tagline-title{font-size:20px}.art-tagline-subtitle{font-size:16px}}

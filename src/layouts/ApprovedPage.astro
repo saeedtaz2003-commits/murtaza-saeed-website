@@ -1,0 +1,53 @@
+---
+import AnalyticsPrivacy from "../components/AnalyticsPrivacy.astro";
+import { renderHeader, renderFooter } from '../approved/render.mjs';
+const {page}=Astro.props;
+const canonical = new URL(page.path,Astro.site);
+const image = new URL(page.image,Astro.site);
+const isBB=page.key==='bizbuzz';
+const releaseBuild = process.env.MI_RELEASE_BUILD === '1';
+const robots = releaseBuild ? 'index,follow' : 'noindex,nofollow';
+const actionTracking = releaseBuild && process.env.MI_ANALYTICS_APPROVED === '1';
+const schema: any = {'@context':'https://schema.org','@type':page.key==='contact'?'ContactPage':page.key==='about'?'AboutPage':page.key==='insights'||page.key==='resources'?'CollectionPage':'WebPage',name:page.title,description:page.description,url:canonical.toString(),isPartOf:{'@type':'WebSite',name:'Murtaza Insights',url:Astro.site.toString()},author:{'@type':'Person','@id':new URL('/about/#person',Astro.site).toString(),name:'Murtaza Saeed',jobTitle:'Independent Remote Business Advisor & Commentator',sameAs:['https://www.linkedin.com/in/murtaza-saeed/']}};
+if(page.key==='about') schema.mainEntity={...schema.author,url:canonical.toString()};
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="p:domain_verify" content="26e206f889f087993b24c53d31e56240" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content={robots} />
+<title>{page.title}</title>
+<meta name="description" content={page.description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Murtaza Insights" />
+<meta property="og:title" content={page.title} />
+<meta property="og:description" content={page.description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={image} />
+<meta property="og:image:alt" content={page.imageAlt} />
+<meta property="og:image:width" content={page.imageWidth} />
+<meta property="og:image:height" content={page.imageHeight} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={page.title} />
+<meta name="twitter:description" content={page.description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={page.imageAlt} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+{page.styles.map((href:string)=><link rel="stylesheet" href={href}/>)}
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+</head>
+<body>
+{!releaseBuild && <div class="review">Private website review · Not published · Subscriptions inactive</div>}
+<a class="skip" href={'#'+page.mainId}>Skip to content</a>
+<Fragment set:html={renderHeader(page.path,isBB)} />
+<AnalyticsPrivacy review={!releaseBuild} enabled={actionTracking} />
+<main id={page.mainId} class={page.mainClass}><Fragment set:html={page.main} /><slot /></main>
+<Fragment set:html={renderFooter(page.actions,page.path)} />
+<script is:inline src="/mi-approved/shared-actions.js"></script>
+{actionTracking && <script is:inline src="/mi-approved/release-analytics.js"></script>}
+{page.scripts.map((script) => <Fragment set:html={script}/>)}
+</body>
+</html>

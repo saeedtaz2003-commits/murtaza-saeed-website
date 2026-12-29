@@ -1,0 +1,30 @@
+
+.contact-hero{padding:47px 0 43px;text-align:center}
+.contact-reading{max-width:860px;margin-inline:auto;text-align:center}
+.contact-hero h1{margin:0 auto!important;font-size:clamp(26px,3.15vw,40px)!important;line-height:1.25!important;text-wrap:balance;color:var(--navy)}
+.contact-hero .contact-subtitle{color:var(--deep);font-size:clamp(21px,2.35vw,30px)!important;margin:0 auto 16px}
+.contact-hero p{font-size:var(--mi-intro);margin:0}
+.contact-options{padding:40px 0 32px}
+.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.contact-card{background:white;border:1px solid #ddd8e7;border-radius:10px;text-align:center;padding:30px 24px 26px;display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+.contact-card h2{font-size:var(--mi-h3)!important;margin:0!important}
+.contact-card p{margin:0 0 8px;font-size:var(--mi-body)}
+.contact-icon{height:42px;width:42px;flex:none;margin-bottom:3px}
+.email-icon{color:#4e2e9b}.wa-icon{color:#11743b}.li-icon{color:#0a66c2}
+.contact-card .contact-button{margin-top:auto;min-height:48px;width:100%;max-width:245px;display:flex;justify-content:center;align-items:center;padding:12px 10px;border-radius:7px;white-space:normal}
+.contact-card .email-button{background:#4e2e9b;color:white;border-color:#4e2e9b;opacity:1;cursor:not-allowed}
+.contact-card .wa-button{background:#11743b;border-color:#11743b;color:white}
+.contact-card .li-button{background:#0a66c2;border-color:#0a66c2;color:white}
+.contact-card a.contact-button:hover,.contact-card a.contact-button:focus-visible{background:var(--navy);border-color:var(--navy);color:white}
+.contact-review-note{text-align:center;font-size:16px!important;margin:17px 0 0;color:#57657c}
+.contact-challenge,.contact-feedback{padding:38px 0 40px}
+.contact-challenge p,.contact-feedback p{max-width:790px;margin-inline:auto}
+.contact-main .actions{justify-content:center;margin-top:20px}
+.contact-main .contact-primary{background:#4e2e9b;border-color:#4e2e9b;color:white;min-height:48px;min-width:200px}
+.contact-main .contact-primary:hover{background:var(--navy);border-color:var(--navy)}
+.contact-feedback .contact-privacy{font-size:16px!important;margin-top:12px}
+.contact-challenge .discuss-challenge{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#11743b;border-color:#11743b;color:#fff}.contact-challenge .discuss-challenge:hover,.contact-challenge .discuss-challenge:focus-visible{background:#0d5e30;border-color:#0d5e30;color:#fff}
+.contact-challenge .contact-whatsapp-help{font-size:16px!important;margin:12px auto 8px}
+.contact-challenge .contact-assignments-link{font-size:16px!important;margin:0 auto}
+.privacy-pending{text-decoration:underline;color:#e1e7f0;cursor:not-allowed}
+@media(max-width:760px){.contact-hero{padding:32px 0}.contact-options{padding:26px 0}.contact-grid{grid-template-columns:1fr;max-width:440px;margin:auto;gap:16px}.contact-card{padding:24px 20px;gap:10px}.contact-challenge,.contact-feedback{padding:28px 0}}

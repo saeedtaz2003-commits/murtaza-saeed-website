@@ -1,0 +1,5 @@
+
+@media(min-width:761px){
+#content .funny-commentary-viewport > .funny-commentary-panel.active {flex:1 1 0; height:auto; min-height:0;}
+#content .funny-commentary-viewport > .funny-action-footer {flex:0 0 auto; margin-top:auto;}
+}

@@ -24,7 +24,7 @@ if (shareImage) pinterest.searchParams.set('media', new URL(shareImage, Astro.si
 ---
 <div class:list={['content-engagement', className]} data-content-share data-share-title={title} data-share-url={absoluteUrl} data-native-share-url={sharedUrl('native_share')} data-copy-share-url={sharedUrl('copy_link')}>
   {showComment && commentBeforeLegal && <div class="engagement-share-row">
-    <a class="engagement-comment" href={commentsFormFor(commentTitle)} target="_blank" rel="noopener noreferrer"><EngagementIcon name="message" />Send a Comment</a>
+    <a class="engagement-comment" href={commentsFormFor(commentTitle + " — " + absoluteUrl)} target="_blank" rel="noopener noreferrer"><EngagementIcon name="message" />Send a Comment</a>
   </div>}
   <div class="engagement-legal-row">
     <p class="engagement-copyright-year">© 2026 <em>Murtaza Insights</em></p>
@@ -32,7 +32,7 @@ if (shareImage) pinterest.searchParams.set('media', new URL(shareImage, Astro.si
   </div>
   <div class="engagement-share-row" aria-label="Share this content">
     {articleUrl && <a class="engagement-article" href={articleUrl} target={articleNewTab ? '_blank' : undefined} rel={articleNewTab ? 'noopener noreferrer' : undefined}><EngagementIcon name="link" /><span data-article-label>{articleLabel}</span></a>}
-    {showComment && !commentBeforeLegal && <a class="engagement-comment" href={commentsFormFor(commentTitle)} target="_blank" rel="noopener noreferrer"><EngagementIcon name="message" />Send a Comment</a>}
+    {showComment && !commentBeforeLegal && <a class="engagement-comment" href={commentsFormFor(commentTitle + " — " + absoluteUrl)} target="_blank" rel="noopener noreferrer"><EngagementIcon name="message" />Send a Comment</a>}
     <button type="button" data-share-trigger><EngagementIcon name="share" />Share</button>
     <button type="button" data-copy-link><EngagementIcon name="link" /><span data-copy-label>Copy Link</span></button>
     <span data-share-status aria-live="polite"></span>

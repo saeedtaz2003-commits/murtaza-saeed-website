@@ -1,0 +1,4 @@
+/* BB11: local footer additions only; original slider geometry unchanged. */
+#content .funny-action-footer .bb-archive-helper{grid-column:2!important}
+#content .funny-action-footer .bb-slider-follow{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;text-align:center;font:600 18px/1.2 Inter,system-ui,sans-serif;color:#4e2e9b;text-decoration:underline;margin:2px 0 0;}
+@media(max-width:600px){#content .funny-action-footer .bb-slider-follow{font-size:15px}}

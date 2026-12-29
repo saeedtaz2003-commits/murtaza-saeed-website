@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://murtazainsights.com/sitemap-index.xml
