@@ -58,6 +58,7 @@ const socialImageType = socialPath.endsWith('.webp')
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
+    {Astro.props.preloadWebp && <link rel="preload" as="image" href={Astro.props.preloadWebp} type="image/webp" fetchpriority="high" />}
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="Murtaza Insights" />
     <meta property="og:title" content={socialTitle} />

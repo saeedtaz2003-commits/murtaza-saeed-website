@@ -20,6 +20,9 @@ const articleImage = {
   width: post.data.articleHero?.width,
   height: post.data.articleHero?.height,
 };
+// Preserve the approved legacy JPG for metadata and fallback; reuse the existing approved WebP for the visible budget hero.
+const budgetHeroWebp = post.data.slug === 'should-your-budget-be-based-on-your-ambitious-sales-target'
+  ? '/mi-approved/murtaza-insights-card-your-sales-target-shouldn-t-spend-your-cash-keep-67a2bef717.webp' : undefined;
 const { Content, headings } = await render(post);
 const toc = post.data.toc ?? headings.filter(heading => heading.depth === 2).map(heading => ({ id: heading.slug, label: heading.text }));
 const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
@@ -60,9 +63,11 @@ const articleSchema = {
   } : undefined
 };
 ---
-<Base articleEnd={true} title={documentTitle} description={pageDescription} image={articleImage.src} imageAlt={articleImage.alt} imageWidth={articleImage.width} imageHeight={articleImage.height} type="article" jsonLd={articleSchema}>
+<Base articleEnd={true} title={documentTitle} description={pageDescription} image={articleImage.src} imageAlt={articleImage.alt} imageWidth={articleImage.width} imageHeight={articleImage.height} type="article" jsonLd={articleSchema} preloadWebp={budgetHeroWebp}>
   <article class="article wrap">
-    {heroBeforeTitle && <picture class="article-hero-first"><source type="image/webp" srcset={post.data.slug === 'should-your-budget-be-based-on-your-ambitious-sales-target' ? '/images/budget-sales-target-editorial-card.webp' : undefined} /><img src={articleImage.src} alt={articleImage.alt} width={articleImage.width} height={articleImage.height} fetchpriority="high" decoding="async" /></picture>}
+    {heroBeforeTitle && (budgetHeroWebp
+      ? <picture><source type="image/webp" srcset={budgetHeroWebp} /><img class="article-hero-first" src={articleImage.src} alt={articleImage.alt} width="853" height="447" fetchpriority="high" loading="eager" /></picture>
+      : <img class="article-hero-first" src={articleImage.src} alt={articleImage.alt} width={articleImage.width} height={articleImage.height} />)}
     <header class="article-header">
       <p class="eyebrow">
         {isAdvertorial ? <><a href="/editorials">ADVERTORIAL</a> · {post.data.category}</> : <a href="/insights">{post.data.category}</a>}
@@ -79,7 +84,7 @@ const articleSchema = {
         </p>
       </aside>
     )}
-    {!heroBeforeTitle && <img class="article-image" src={articleImage.src} alt={articleImage.alt} fetchpriority="high" decoding="async" />}
+    {!heroBeforeTitle && <img class="article-image" src={articleImage.src} alt={articleImage.alt} />}
     {post.data.takeaways && <section class="at-a-glance" aria-labelledby="glance-title"><p class="eyebrow" id="glance-title">At a glance</p><ul>{post.data.takeaways.map(item => <li><BrandText text={item} /></li>)}</ul></section>}
     <div class="article-reading">
     {toc.length > 0 && <details class="mobile-toc contents-nav"><summary>In this article</summary><nav aria-label="Article contents">{toc.map(item => <a href={`#${item.id}`}>{item.label}</a>)}{post.data.slug === "should-your-budget-be-based-on-your-ambitious-sales-target" && <a href="/downloads/murtaza-insights-budget-review-scorecard-v1.1.pdf" download style="background:#f5f0fb;color:#54249b;border-left:3px solid #7447d7;padding:.65rem;font-weight:700;text-decoration:underline;overflow-wrap:anywhere">Download Free Scorecard (PDF)</a><a href="/budget-review-scorecard/">View Free Scorecard</a>}</nav></details>}
@@ -98,7 +103,6 @@ const articleSchema = {
   </article>
   <style>
     .article-hero-first { display: block; width: min(900px, 100%); height: auto; margin: 0 auto 2rem; }
-    .article-hero-first img { display: block; width: 100%; height: auto; }
   </style>
   <script>
     import { initSectionNavigation } from '../scripts/section-navigation';

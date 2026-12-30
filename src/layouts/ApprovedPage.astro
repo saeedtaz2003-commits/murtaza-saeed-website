@@ -37,6 +37,7 @@ if(page.key==='about') schema.mainEntity={...schema.author,url:canonical.toStrin
 <meta name="twitter:image:alt" content={page.imageAlt} />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 {page.styles.map((href:string)=><link rel="stylesheet" href={href}/>)}
+{page.key==='insights' && <noscript><style is:inline>#insights-controls{display:none!important}</style></noscript>}
 <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
 </head>
 <body>

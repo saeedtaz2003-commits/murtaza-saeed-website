@@ -4,11 +4,3 @@ import page from '../approved/insights.json';
 
 ---
 <ApprovedPage page={page}></ApprovedPage>
-
-<style>
-  /* Keep the search controls' footprint stable while the client-side index initializes. */
-  #insights-controls[hidden] {
-    display: block;
-    visibility: hidden;
-  }
-</style>

@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/build-search.mjs && node scripts/release-robots.mjs",
-    "preview": "astro preview"
+    "build": "node scripts/build-mode.mjs",
+    "preview": "astro preview",
+    "build:site": "astro build && node scripts/build-search.mjs && node scripts/release-robots.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.6.0",
