@@ -1,0 +1,29 @@
+{
+  "key": "customer-process",
+  "path": "/customer-process-scorecard/",
+  "title": "Customer Process Review Scorecard: Through Your Customer’s Eyes | Murtaza Insights",
+  "description": "Free two-page customer process scorecard for business owners and managers. Score ten checks, map one process and agree improvements.",
+  "image": "/images/customer-scorecard-landscape.jpg",
+  "mainId": "main",
+  "mainClass": "",
+  "main": "<section class=\"fr-head br-head\"><div class=\"wrap\"><h1>Through Your Customer’s Eyes</h1><h2>Customer Process Review Scorecard</h2><p>A procedure can look efficient from inside a business and still fail the customer. Review how the process actually works from their point of view, not merely whether the internal procedure was followed.</p></div></section><section class=\"wrap br-section\" aria-label=\"Free downloadable resource\"><div class=\"br-feature\"><figure class=\"br-image\"><img alt=\"Murtaza Insights free customer process scorecard graphic listing ten customer checks, process walk-through, failure points and action planning.\" width=\"2400\" height=\"1260\" src=\"/images/customer-scorecard-landscape.jpg\"></figure><div class=\"br-copy\"><h2>View or Download the Free Scorecard</h2><p>Ten customer-facing process checks and a simple worksheet to review a process through the customer’s eyes, identify failures and agree action.</p><p class=\"br-format\">PDF · 2 A4 pages · Version 1.1</p><div class=\"actions scorecard-controls\"><a class=\"button br-download\" href=\"/downloads/murtaza-insights-customer-process-scorecard-v1.1.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">View Scorecard</a><a class=\"button br-download\" href=\"/downloads/murtaza-insights-customer-process-scorecard-v1.1.pdf\" download>Download Scorecard</a></div><p>Free to share with attribution.</p></div></div></section><section class=\"wrap br-guidance\"><div class=\"br-guidance-content\" style=\"max-width:900px;margin:auto\"><p>By Murtaza Saeed · Independent Remote Business Advisor &amp; Commentator</p><h2>A KSh 8,620 bill. A KSh 500,000 lesson.</h2><p>In <em>I &amp; M Bank Limited v Shiraku</em>, the High Court examined a declined restaurant payment despite an active overdraft. The bank’s internal reconciliation temporarily disconnected debit cards from overdraft accounts, and the customer had not been warned. On 30 September 2026, the court dismissed the bank’s appeal, affirming the trial court’s KSh 500,000 general damages award, with costs and interest as awarded. The findings included breach of contract, negligence and defamation in the specific circumstances. The judgment is not a general rule that every technical failure creates liability.</p><p>The management lesson applies beyond banking: what looks like a technical problem may reveal a process design or communication failure that management can prevent.</p><h2>How do you review a process from the customer’s perspective?</h2><ol><li>Score the ten checks on page one: 0 = not done; 1 = partly; 2 = yes, supported by evidence.</li><li>Select a familiar process such as ordering, payment, delivery, invoicing or a complaint.</li><li>Walk it step by step: what does the customer see, where might the process fail, and what happens when it does?</li><li>Decide the fix, assign an owner and agree a deadline.</li></ol><p>A score below 2 is a prompt for action, not a pass-or-fail judgement. Start with recurring processes and failures that materially affect customers.</p><h2>Think beyond the obvious</h2><p>For example, a system may mark a delivery as dispatched when an order is packed. If the customer receives a message saying the order is on its way but the driver has not collected it, the process can create a false expectation. Check what each message means, what the customer sees and who can resolve exceptions promptly. This is an illustrative example, not a reported case.</p><p>Management guidance, not a governance standard or legal advice. Prepared with AI assistance and reviewed against the listed sources. Last reviewed 30 December 2026.</p><details class=\"article-sources\"><summary>Sources &amp; References</summary><ul><li><a href=\"https://sheriahub.com/cases/ke/caselaw/i-m-bank-limited-v-shiraku-2026-kehc-14610-klr\" target=\"_blank\" rel=\"noopener noreferrer\">I &amp; M Bank Limited v Shiraku [2026] KEHC 14610 (KLR), judgment dated 30 September 2026 (reproduced judgment)</a></li><li><a href=\"https://new.kenyalaw.org/akn/ke/judgment/kehc/2026/14610/eng@2026-09-30\" target=\"_blank\" rel=\"noopener noreferrer\">Kenya Law citation (official location; direct retrieval unavailable during review)</a></li></ul></details></div></section><section class=\"wrap br-related\"><h2>Related Resources</h2><p><a href=\"/if-your-bank-goes-offline/\">If Your Bank Goes Offline: Business Continuity Checklist</a></p><p><a href=\"/budget-review-scorecard/\">Boardroom Budget Review Scorecard</a></p></section><div class=\"wrap br-all\"><a href=\"/free-resources/\">View All Free Resources</a></div>",
+  "actions": "",
+  "styles": [
+    "/mi-approved/style-bfcf54844d2c.css",
+    "/mi-approved/style-933cfbf11ff1.css",
+    "/mi-approved/style-97c7247133f7.css",
+    "/mi-approved/style-f2b4abbd9bef.css",
+    "/mi-approved/style-b17e114d4b5e.css",
+    "/mi-approved/mi-global-typography-V2-8eef317bd9cf.css",
+    "/mi-approved/fr-layout-3a7aae910b9e.css",
+    "/mi-approved/br-layout-7a125f4bfe8c.css",
+    "/mi-approved/mi-standard-footer.css",
+    "/mi-approved/wr-review-v2.css",
+    "/mi-approved/wr-review-v3.css",
+    "/mi-approved/wr-review-v4.css"
+  ],
+  "scripts": [],
+  "imageAlt": "Murtaza Insights free customer process scorecard graphic listing ten customer checks, process walk-through, failure points and action planning.",
+  "imageWidth": 2400,
+  "imageHeight": 1260
+}

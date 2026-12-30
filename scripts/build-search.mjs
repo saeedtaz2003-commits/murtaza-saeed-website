@@ -31,7 +31,7 @@ async function walk(dir) {
    } else if (landing) {
     const paragraphs = (landing.children ?? []).filter(node => node.name === 'p' || hasClass(node,'papss-permalink-copy')).slice(0,4);
     entries.push({url:pageUrl,title,text:decode(paragraphs.map(text).join(' ')).replace(/\s+/g,' ').trim()});
-   } else if (main && ['/', '/about/', '/in-depth-profile/', '/work-with-me/', '/insights/', '/free-resources/', '/budget-review-scorecard/', '/the-lighter-side/', '/contact/'].includes(pageUrl)) {
+   } else if (main && ['/', '/about/', '/in-depth-profile/', '/work-with-me/', '/insights/', '/free-resources/', '/budget-review-scorecard/', '/if-your-bank-goes-offline/', '/customer-process-scorecard/', '/the-lighter-side/', '/contact/'].includes(pageUrl)) {
      entries.push({url:pageUrl,title,text:plain(main)});
    }
   }

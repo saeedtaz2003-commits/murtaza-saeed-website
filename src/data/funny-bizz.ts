@@ -97,6 +97,40 @@ For owners and CEOs, the real value of an annual review lies in <strong>the deci
 
 export const funnyBizzItems: readonly FunnyBizzItem[] = [
   {
+    "id": "bank-disruptions-preparedness",
+    "publishedAt": "2026-12-28",
+    "sliderCategory": "Featured Article",
+    "category": "Business Continuity & Cash Flow",
+    "title": "Cash in the Bank, but Out of Reach",
+    "image": "/images/biz-buzz-bank-disruption-mi-v4.jpg",
+    "alt": "MI-branded business continuity illustration showing a laptop displaying a warning that banking services are temporarily unavailable, with the MI monogram at the bottom right.",
+    "copy": "Recent interruptions at Standard Chartered and Bank of India expose a risk that balance sheets do not show. Reports on a CBK letter say banks recorded 21 cybersecurity incidents between 1 October and 17 December 2026, compared with eight in the entire previous quarter.\n\nEven temporary loss of banking access can disrupt payroll, customer collections and payments to suppliers.\n\nI have compiled a one-page checklist to help businesses evaluate alternatives before an interruption occurs.",
+    "archiveSummary": "Kenyan banking interruptions and reported cybersecurity incidents highlight the risks of depending on one banking channel. Use a free business continuity checklist to test your payment and collection arrangements.",
+    "destinationUrl": "/if-your-bank-goes-offline/",
+    "ctaLabel": "Get the Free Checklist",
+    "seoTitle": "Cash in the Bank, but Out of Reach: Business Continuity | Murtaza Insights",
+    "metaDescription": "Can your Kenyan business still pay suppliers, staff and statutory obligations if banking services go offline? Use the free business continuity checklist.",
+    "illustrationDisclosure": "Originally published by M3G. AI-assisted graphic and commentary.",
+    "commentaryCopyHtml": "Recent interruptions at <a href=\"https://peopledaily.digital/news/standard-chartered-restores-mobile-banking-app-as-website-services-remain-unavailable\" target=\"_blank\" rel=\"noopener noreferrer\">Standard Chartered</a> and Bank of India expose a risk that balance sheets do not show. <a href=\"https://techtrendske.co.ke/2026/12/22/bank-of-india-kenya-mobile-banking-suspension/\" target=\"_blank\" rel=\"noopener noreferrer\">Reports on a CBK letter</a> say banks recorded 21 cybersecurity incidents between 1 October and 17 December 2026, compared with eight in the entire previous quarter.\n\nEven temporary loss of banking access can disrupt payroll, customer collections and payments to suppliers.\n\nI have compiled a one-page checklist to help businesses evaluate alternatives before an interruption occurs."
+  },
+  {
+    "id": "technical-glitch-customer-process",
+    "publishedAt": "2026-12-27",
+    "sliderCategory": "Featured Article",
+    "category": "Customer Experience & Process Improvement",
+    "title": "When Your Systems Fail Your Customers",
+    "image": "/images/biz-buzz-customer-process-mi-v4.jpg",
+    "alt": "MI-branded illustration of a card terminal showing a declined transaction beside a KSh 8,620 restaurant bill and card, highlighting customer process failures, with MI monogram at lower right.",
+    "copy": "An unexpected card refusal at a restaurant became the subject of I & M Bank Limited v Shiraku. The High Court upheld a KSh 500,000 award to an overdraft customer after the bank’s end-of-day reconciliation temporarily disconnected debit-card access without warning.\n\nA process may be technically correct, yet deliver the wrong result to the customer.\n\nMy free scorecard helps managers walk through a process from the customer’s perspective, identify points of failure and decide what should change.",
+    "archiveSummary": "A Kenyan High Court ruling about a declined restaurant payment despite an approved overdraft reveals why businesses must review processes through their customers’ eyes. Use the free scorecard to identify improvements.",
+    "destinationUrl": "/customer-process-scorecard/",
+    "ctaLabel": "Get the Free Scorecard",
+    "seoTitle": "When Your Systems Fail Your Customers: Process Improvement | Murtaza Insights",
+    "metaDescription": "A Kenyan court ruling illustrates customer experience failures. Use a free two-page customer process review scorecard to identify practical improvements.",
+    "illustrationDisclosure": "Originally published by M3G. AI-assisted graphic and commentary.",
+    "commentaryCopyHtml": "An unexpected card refusal at a restaurant became the subject of <a href=\"https://sheriahub.com/cases/ke/caselaw/i-m-bank-limited-v-shiraku-2026-kehc-14610-klr\" target=\"_blank\" rel=\"noopener noreferrer\">I &amp; M Bank Limited v Shiraku</a>. The High Court upheld a KSh 500,000 award to an overdraft customer after the bank’s end-of-day reconciliation temporarily disconnected debit-card access without warning.\n\nA process may be technically correct, yet deliver the wrong result to the customer.\n\nMy free scorecard helps managers walk through a process from the customer’s perspective, identify points of failure and decide what should change."
+  },
+  {
     id: 'ussd-codes-alternative',
     publishedAt: '2026-12-17',
     sliderCategory: 'Funny',
