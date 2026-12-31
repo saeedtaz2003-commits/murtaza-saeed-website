@@ -1,10 +1,5 @@
 ---
 import ApprovedPage from '../layouts/ApprovedPage.astro';
 import page from '../approved/home.json';
-const releaseBuild = process.env.MI_RELEASE_BUILD === '1';
-const marker = '<div class="resource-opt-in">';
-const main = releaseBuild ? page.main.replace(marker, marker + '<a class="button secondary" href="/subscribe/">Subscribe by Email</a>') : page.main;
-const renderedPage = {...page, main};
-
 ---
-<ApprovedPage page={renderedPage}></ApprovedPage>
+<ApprovedPage page={page}></ApprovedPage>

@@ -1,0 +1,67 @@
+/* MI resource cards and single email-subscription layout — Jan 2027.
+   Reserve a fixed landscape image frame; portrait images are contained, never cropped.
+   Keep resource cards compact, with primary and secondary actions consistently aligned. */
+body main .fr-card-image,
+body main .mi-home-resource-thumb {
+  display:block; position:relative; flex:none; width:100%; aspect-ratio:1.91;
+  overflow:hidden; background:#f5f3fa; border-bottom:1px solid var(--line);
+}
+body main .fr-card-image img,
+body main .mi-home-resource-thumb img {
+  position:absolute; inset:0; display:block; width:100%; height:100%;
+  max-width:100%; max-height:100%; object-fit:contain; margin:0; border:0;
+}
+body main .fr-card-copy {padding:18px; gap:0}
+body main .fr-card-copy .fr-format {padding-top:10px;margin-bottom:12px}
+body main .fr-card-copy .scorecard-controls {margin:0;gap:8px;align-items:center}
+body main .fr-card-copy .scorecard-controls .button {width:min(100%,245px);margin:0;min-height:44px;padding:10px 12px}
+body main .fr-card-copy .scorecard-about-row {margin:10px 0 0!important;min-height:28px}
+body main .mi-resource-secondary {display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:6px 12px}
+body .mi-resource-secondary .scorecard-share .scorecard-share-button {
+  min-height:0;display:inline;padding:0;border:0!important;background:transparent!important;
+  color:var(--deep)!important;font-size:15px!important;font-weight:400!important;text-decoration:underline!important;
+}
+body .mi-resource-secondary .scorecard-share-options {z-index:1}
+body main .fr-sub-panel {padding:26px 20px;text-align:center}
+body main .fr-sub-panel h2 {margin:0 auto 18px!important}
+body main .fr-sub-panel .button {margin:0 auto}
+body main .fr-sub-note {margin:14px auto 0;max-width:720px}
+/* Home highlights are a four-tile grid on wide screens, two on tablets, one on phones. */
+body main #resources .mi-home-resource-grid {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch;
+}
+body main .mi-home-resource-grid .mi-home-resource {
+  display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:0;overflow:hidden;
+}
+body main .mi-home-resource-copy {
+  display:flex;flex:1;flex-direction:column;align-items:flex-start;min-width:0;padding:16px;
+}
+body main .mi-home-resource-copy h3 {margin:0 0 10px!important}
+body main .mi-home-resource-copy .status {margin-bottom:10px}
+body main .mi-home-resource-copy p {line-height:1.5!important}
+body main .mi-home-resource-actions {
+  width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:auto;padding-top:10px;
+}
+body main .mi-home-resource-actions .button {min-height:44px;margin:0;text-align:center;width:min(100%,220px);padding:10px}
+body main .mi-home-resource-actions .scorecard-about-row {margin:0!important;min-height:24px}
+body main .mi-home-resource-actions:not(:has(.scorecard-about-row))::after {content:"";min-height:24px}
+body main .mi-home-related-reading {text-align:center;margin:18px auto 22px;font-size:15px!important}
+body main .mi-home-resource-footer {
+  display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;
+  background:white;padding:20px 24px;gap:24px;align-items:center;
+}
+body main .mi-home-coming h3 {margin:0 0 10px!important}
+body main .mi-home-coming .resource-list {margin:0;padding-left:22px}
+body main .mi-home-subscribe {text-align:center;border-left:1px solid var(--line);padding-left:24px}
+body main .mi-home-subscribe h3 {margin:0 0 12px!important}
+body main .mi-home-subscribe .mi-sub-assurance {margin:10px 0 0;font-size:14px!important}
+@media(max-width:1179px) {
+  body main #resources .mi-home-resource-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px) {
+  body main #resources .mi-home-resource-grid {grid-template-columns:minmax(0,1fr);gap:14px}
+  body main .mi-home-resource-footer {grid-template-columns:minmax(0,1fr);padding:18px;gap:18px}
+  body main .mi-home-subscribe {padding:18px 0 0;border-left:0;border-top:1px solid var(--line)}
+  body main .fr-sub-panel {padding:20px 14px}
+  body main .mi-home-resource-actions:not(:has(.scorecard-about-row))::after {display:none}
+}

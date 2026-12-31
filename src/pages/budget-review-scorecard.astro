@@ -1,6 +1,7 @@
 ---
 import ApprovedPage from '../layouts/ApprovedPage.astro';
 import page from '../approved/scorecard.json';
-
+const releaseBuild = process.env.MI_RELEASE_BUILD === '1';
+const main = releaseBuild ? page.main.replace(/<p class="fr-preview-note">[^<]*<\/p>/, '') : page.main;
 ---
-<ApprovedPage page={page}></ApprovedPage>
+<ApprovedPage page={{...page, main}}></ApprovedPage>
