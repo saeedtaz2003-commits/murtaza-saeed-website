@@ -9,6 +9,7 @@
   let enabled = false;
   const seen = new WeakSet();
   const resource = 'budget_review_scorecard';
+  const cyberResource = 'cybersecurity_resource_guide';
   const send = (event, extra = {}) => {
     if (!enabled || !window.MIPrivacy?.mayTrack()) return;
     window.dataLayer.push({event, page_path: page, ...extra});
@@ -29,6 +30,7 @@
     script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-P5G5SQVP';
     document.head.appendChild(script);
     if(page === '/free-resources/' || page === '/budget-review-scorecard/') send('resource_view',{resource_id:page === '/free-resources/'?'free_resources':resource});
+    if (page === '/cybersecurity-for-kenyan-smes/') send('resource_view',{resource_id:cyberResource});
   };
   document.addEventListener('click', (e) => {
     if (!enabled || !window.MIPrivacy?.mayTrack() || !e.isTrusted || seen.has(e)) return;
@@ -44,6 +46,8 @@
       // Inspect destination locally to classify, never transmit u or its query string.
       if (u.origin===location.origin && u.pathname.endsWith('/murtaza-insights-budget-review-scorecard-v1.1.pdf')) {
         event=el.hasAttribute('download')?'pdf_download_click':'pdf_view_click';extra={resource_id:resource};
+      } else if (u.origin===location.origin && u.pathname === '/downloads/murtaza-insights-cybersecurity-resource-guide-v1.2.pdf') {
+        event=el.hasAttribute('download')?'pdf_download_click':'pdf_view_click';extra={resource_id:cyberResource};
       } else if (el.closest('.scorecard-share-options')) {event='resource_share_click';extra={resource_id:resource};}
       else if (el.matches('.discuss-challenge') || (u.hostname==='wa.me' && u.searchParams.get('text')?.startsWith('Hello Murtaza, I visited'))) event='whatsapp_challenge_click';
       else if (u.hostname==='wa.me' && !u.pathname.replaceAll('/','')) event='share_click';

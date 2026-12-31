@@ -13,7 +13,8 @@ export async function getStaticPaths() {
   return posts.filter(p => !p.data.draft).map(post => ({ params: { slug: post.data.slug }, props: { post } }));
 }
 const { post } = Astro.props;
-const heroBeforeTitle = Boolean(post.data.articleHero) || post.data.heroBeforeTitle;
+const isCyberGuide = post.data.slug === "cybersecurity-for-kenyan-smes";
+const heroBeforeTitle = !isCyberGuide && ( Boolean(post.data.articleHero) || post.data.heroBeforeTitle);
 const articleImage = {
   src: post.data.articleHero?.image ?? post.data.image,
   alt: post.data.articleHero?.alt ?? post.data.imageAlt,
@@ -84,7 +85,7 @@ const articleSchema = {
         </p>
       </aside>
     )}
-    {!heroBeforeTitle && <img class="article-image" src={articleImage.src} alt={articleImage.alt} />}
+    {!heroBeforeTitle && !isCyberGuide && <img class="article-image" src={articleImage.src} alt={articleImage.alt} />}
     {post.data.takeaways && <section class="at-a-glance" aria-labelledby="glance-title"><p class="eyebrow" id="glance-title">At a glance</p><ul>{post.data.takeaways.map(item => <li><BrandText text={item} /></li>)}</ul></section>}
     <div class="article-reading">
     {toc.length > 0 && <details class="mobile-toc contents-nav"><summary>In this article</summary><nav aria-label="Article contents">{toc.map(item => <a href={`#${item.id}`}>{item.label}</a>)}{post.data.slug === "should-your-budget-be-based-on-your-ambitious-sales-target" && <a href="/downloads/murtaza-insights-budget-review-scorecard-v1.1.pdf" download style="background:#f5f0fb;color:#54249b;border-left:3px solid #7447d7;padding:.65rem;font-weight:700;text-decoration:underline;overflow-wrap:anywhere">Download Free Scorecard (PDF)</a><a href="/budget-review-scorecard/">View Free Scorecard</a>}</nav></details>}
@@ -102,6 +103,9 @@ const articleSchema = {
     {isAdvertorial && <div class="article-view-all"><a class="button" href={archiveHref}>{archiveLabel}</a></div>}
   </article>
   <style>
+    :global(.prose .cyber-guide-actions) {display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:1.25rem 0;}
+    :global(.prose .cyber-guide-actions .button) {text-align:center;max-width:100%;white-space:normal;}
+    :global(.prose .cyber-guide-image) {display:block;width:100%;height:auto;margin:1.5rem auto;}
     .article-hero-first { display: block; width: min(900px, 100%); height: auto; margin: 0 auto 2rem; }
   </style>
   <script>
