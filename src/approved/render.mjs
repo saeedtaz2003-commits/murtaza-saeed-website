@@ -1,7 +1,7 @@
 import shared from './shared.json';
 export const canonicalOrigin='https://murtazainsights.com';
 export function renderHeader(path, bb=false) {
-  const active=path.startsWith('/the-lighter-side/')?'/the-lighter-side/':['/budget-review-scorecard/','/if-your-bank-goes-offline/','/customer-process-scorecard/'].includes(path)?'/free-resources/':path;
+  const active=path.startsWith('/the-lighter-side/')?'/the-lighter-side/':['/budget-review-scorecard/','/if-your-bank-goes-offline/','/customer-process-scorecard/','/2027-one-page-calendar/'].includes(path)?'/free-resources/':path;
   return shared.header.replace('<header>',bb?'<header class="site-header">':'<header class="mi-approved-header">').replaceAll('href="'+active+'"','href="'+active+'" aria-current="page"').replace(/(<a aria-label="Murtaza Insights home"[^>]*?) aria-current="page"/,'$1');
 }
 export function renderFooter(actions='',path='/'){return '<footer class="mi-footer">'+enhanceEngagement(actions,path)+shared.footer.replace('https://forms.gle/7bd6s91ezQGqkLHf9','https://docs.google.com/forms/d/e/1FAIpQLSdtXh701PJN5uja8t-xK507WiLmo8N6P0NSqX-v_WWiMIROwA/viewform?usp=pp_url&amp;entry.2017494071='+encodeURIComponent(canonicalOrigin+path))+'</footer>';}

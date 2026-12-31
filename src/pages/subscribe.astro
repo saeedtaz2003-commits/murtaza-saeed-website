@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+const releaseBuild = process.env.MI_RELEASE_BUILD === '1';
+---
+<Base title="Subscribe to Murtaza Insights" description="Get free Murtaza Insights email updates. Subscription is optional and all resources remain freely accessible." articleEnd={true}>
+  <section class="section wrap content-page" aria-labelledby="subscription-title">
+    <div class="prose mi-subscription">
+      <h1 id="subscription-title">Subscribe to Email Updates</h1>
+      <p>Receive updates from <em>Murtaza Insights</em> by email. Free subscriptions, no advertising or sales pitches. Unsubscribe at any time.</p>
+      <p>All articles and free resources remain freely accessible without subscribing.</p>
+      {releaseBuild ? (
+        <div id="mi-subscription-panel">
+          <p>EmailOctopus provides the form and email subscription service; it uses a Google reCAPTCHA security check. Loading the form connects your browser to those providers. By submitting and confirming your subscription, you agree to receive email updates. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+          <button type="button" class="button" id="mi-load-subscription">Load Subscription Form</button>
+          <p id="mi-subscription-status" role="status" aria-live="polite"></p>
+          <div id="mi-subscription-form"></div>
+          <template id="mi-subscription-embed">
+            <script is:inline async src="https://eocampaign1.com/form/8769f86e-04d2-11f2-9b14-97bba66e435c.js" data-form="8769f86e-04d2-11f2-9b14-97bba66e435c"></script>
+          </template>
+          <noscript><p>The subscription form requires JavaScript. You can still access all free resources or use the <a href="/contact/">Contact page</a>.</p></noscript>
+        </div>
+      ) : (
+        <p>Private preview: subscriptions are not active. Please do not send test requests.</p>
+      )}
+      <p class="mi-subscription-return"><a href="/free-resources/">View All Free Resources</a></p>
+    </div>
+  </section>
+  {releaseBuild && <script is:inline src="/mi-approved/email-subscription.js"></script>}
+</Base>
+<style>
+  .mi-subscription{max-width:650px;margin-inline:auto;overflow-wrap:anywhere}
+  #mi-subscription-panel{padding:clamp(14px,3vw,24px);border:1px solid #ded9e8;border-radius:10px;background:#f5f3fa}
+  #mi-subscription-form{min-width:0}
+  #mi-subscription-form :global(.inline-container){width:100%;max-width:100%}
+  #mi-subscription-form :global(input){max-width:100%;box-sizing:border-box}
+  #mi-subscription-status:empty{display:none}
+  .mi-subscription-return{text-align:center;margin-top:24px}
+</style>

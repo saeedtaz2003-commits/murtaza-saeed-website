@@ -1,6 +1,13 @@
 ---
 import ApprovedPage from '../layouts/ApprovedPage.astro';
 import page from '../approved/resources.json';
+const releaseBuild = process.env.MI_RELEASE_BUILD === '1';
+const main = releaseBuild
+  ? page.main
+      .replace(/<a class="fr-channel-button fr-email"[^>]*>Subscribe by Email<\/a>/, '<a class="fr-channel-button fr-email" href="/subscribe/">Subscribe by Email</a>')
+      .replace(/<p class="fr-preview-note">[^<]*<\/p>/, '')
+  : page.main;
+const renderedPage = {...page, main};
 
 ---
-<ApprovedPage page={page}></ApprovedPage>
+<ApprovedPage page={renderedPage}></ApprovedPage>

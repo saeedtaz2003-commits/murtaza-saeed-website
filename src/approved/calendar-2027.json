@@ -1,0 +1,29 @@
+{
+  "key": "calendar-2027",
+  "path": "/2027-one-page-calendar/",
+  "title": "2027 One-Page Calendar – Free PDF and JPG | Murtaza Insights",
+  "description": "Download the free 2027 one-page calendar: A4 printable PDF or JPG for your phone. All twelve months on a single page, no registration required.",
+  "image": "/downloads/MI-2027-calendar-final.jpg",
+  "mainId": "main",
+  "mainClass": "",
+  "main": "<section class=\"fr-head br-head\"><div class=\"wrap\"><h1>2027 One-Page Calendar</h1><p>All twelve months on one page. Print it for your desk or save it on your phone.</p></div></section><section class=\"wrap br-section\" aria-label=\"Free calendar preview and downloads\"><div class=\"br-feature\"><figure class=\"br-image\"><img src=\"/downloads/MI-2027-calendar-final.jpg\" width=\"1786\" height=\"2526\" alt=\"Murtaza Insights 2027 one-page calendar showing all twelve months, with purple weekday headings and dark red Sunday cells.\"></figure><div class=\"br-copy\"><h2>Download the Free Calendar</h2><p>Choose the A4 PDF for printing or the JPG for your phone and sharing.</p><p class=\"br-format\">PDF · 1 A4 page | JPG · 1786 × 2526 pixels</p><div class=\"actions scorecard-controls\"><a class=\"button br-download\" href=\"/downloads/MI-2027-calendar-final.pdf\" download>Download PDF</a><a class=\"button br-download\" href=\"/downloads/MI-2027-calendar-final.jpg\" download>Download JPG</a></div><p>No registration required.</p></div></div></section><div class=\"wrap br-all\"><a href=\"/free-resources/\">View All Free Resources</a></div>",
+  "actions": "",
+  "styles": [
+    "/mi-approved/style-bfcf54844d2c.css",
+    "/mi-approved/style-933cfbf11ff1.css",
+    "/mi-approved/style-97c7247133f7.css",
+    "/mi-approved/style-f2b4abbd9bef.css",
+    "/mi-approved/style-b17e114d4b5e.css",
+    "/mi-approved/mi-global-typography-V2-8eef317bd9cf.css",
+    "/mi-approved/fr-layout-3a7aae910b9e.css",
+    "/mi-approved/br-layout-7a125f4bfe8c.css",
+    "/mi-approved/mi-standard-footer.css",
+    "/mi-approved/wr-review-v2.css",
+    "/mi-approved/wr-review-v3.css",
+    "/mi-approved/wr-review-v4.css"
+  ],
+  "scripts": [],
+  "imageAlt": "Murtaza Insights 2027 one-page calendar showing all twelve months, with purple weekday headings and dark red Sunday cells.",
+  "imageWidth": 1786,
+  "imageHeight": 2526
+}

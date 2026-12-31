@@ -1,0 +1,7 @@
+---
+import ApprovedPage from '../layouts/ApprovedPage.astro';
+import pageData from '../approved/calendar-2027.json';
+import {defaultActions} from '../approved/render.mjs';
+const page={...pageData,actions:defaultActions(pageData.path)};
+---
+<ApprovedPage page={page} />
