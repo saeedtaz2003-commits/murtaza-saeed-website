@@ -34,7 +34,6 @@ const shareState = (item: typeof items[number]) => {
     article: item.id === 'papss-kenya-nigeria-shortcut' ? '' : item.destinationUrl ?? '',
     articleLabel: item.ctaLabel ?? 'Read the Article',
     facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(tagged('facebook'))}`,
-    whatsapp: `https://wa.me/?text=${encodeURIComponent(tagged('whatsapp'))}`,
     linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(tagged('linkedin'))}`,
     x: `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(tagged('x'))}`,
     email: `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(title)}%0A${encodeURIComponent(tagged('email'))}`,
@@ -279,7 +278,7 @@ const formatPosted = (date?: string) => date
           const label = article.querySelector('[data-article-label]');
           if (label) label.textContent = state.articleLabel;
         }
-        for (const channel of ['facebook', 'whatsapp', 'linkedin', 'x', 'email', 'pinterest']) {
+        for (const channel of ['facebook', 'linkedin', 'x', 'email', 'pinterest']) {
           const link = engagement.querySelector(`[data-share-channel="${channel}"]`);
           if (link instanceof HTMLAnchorElement) link.href = state[channel];
         }

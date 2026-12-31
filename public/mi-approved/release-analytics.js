@@ -46,8 +46,6 @@
         event=el.hasAttribute('download')?'pdf_download_click':'pdf_view_click';extra={resource_id:resource};
       } else if (el.closest('.scorecard-share-options')) {event='resource_share_click';extra={resource_id:resource};}
       else if (el.matches('.discuss-challenge') || (u.hostname==='wa.me' && u.searchParams.get('text')?.startsWith('Hello Murtaza, I visited'))) event='whatsapp_challenge_click';
-      else if (u.hostname==='wa.me' && u.searchParams.get('text')?.startsWith('Hello Murtaza, please notify')) event='whatsapp_resource_alert_click';
-      else if (u.hostname==='wa.me' && u.searchParams.get('text')?.startsWith('Please add me to general')) event='general_alert_click';
       else if (u.hostname==='wa.me' && !u.pathname.replaceAll('/','')) event='share_click';
       else if (u.protocol==='mailto:' && el.matches('.fr-email')) event='email_resource_alert_click';
       else if (u.protocol==='mailto:' && u.pathname) event='email_click';

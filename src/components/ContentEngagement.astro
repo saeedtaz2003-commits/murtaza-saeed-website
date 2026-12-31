@@ -39,7 +39,6 @@ if (shareImage) pinterest.searchParams.set('media', new URL(shareImage, Astro.si
   </div>
   <div class="engagement-share-menu" data-share-fallback hidden aria-label="Share options">
     <a data-share-channel="facebook" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(sharedUrl('facebook'))}`} target="_blank" rel="noopener noreferrer">Facebook</a>
-    <a data-share-channel="whatsapp" href={`https://wa.me/?text=${encodeURIComponent(sharedUrl('whatsapp'))}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
     <a data-share-channel="linkedin" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(sharedUrl('linkedin'))}`} target="_blank" rel="noopener noreferrer">LinkedIn</a>
     <a data-share-channel="x" href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodeURIComponent(sharedUrl('x'))}`} target="_blank" rel="noopener noreferrer">X</a>
     <a data-share-channel="email" href={`mailto:?subject=${encodedTitle}&body=${encodedTitle}%0A${encodeURIComponent(sharedUrl('email'))}`}>Email</a>

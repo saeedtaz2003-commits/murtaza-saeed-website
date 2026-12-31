@@ -30,7 +30,6 @@ function enhanceEngagement(s,path){
  const enc=source=>encodeURIComponent(tagged(path,source));
  const links=[
  ['Facebook','https://www.facebook.com/sharer/sharer.php?u='+enc('facebook')],
- ['WhatsApp','https://wa.me/?text='+enc('whatsapp')],
  ['LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+enc('linkedin')],
  ['X','https://twitter.com/intent/tweet?url='+enc('x')],
  ['Email','mailto:?subject=Murtaza%20Insights&body='+enc('email')],
