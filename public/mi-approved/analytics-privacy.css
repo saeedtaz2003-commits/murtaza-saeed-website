@@ -1,13 +1,24 @@
-.mi-privacy-controls{margin:0 auto;max-width:1120px;padding:.7rem 1rem;font:inherit;font-size:.92rem;color:#222}
+.mi-privacy-controls{margin:0 auto;max-width:1120px;padding:0;font:inherit;font-size:.92rem;color:#222}
+#mi-privacy-controls:has(#mi-owner-indicator:not([hidden])),#mi-privacy-controls:has(#mi-privacy-notice:not([hidden])){padding:.4rem 1rem}
+html:has(#mi-consent-prompt:not([hidden])){scroll-padding-bottom:var(--mi-consent-banner-height,0px)}
+html:has(#mi-consent-prompt:not([hidden])) body{padding-bottom:var(--mi-consent-banner-height,0px)}
 .mi-privacy-controls[hidden],.mi-privacy-controls [hidden]{display:none!important}
-#mi-consent-prompt{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:.85rem 1rem;background:#f4f1f8;border:1px solid #d2c9df;border-radius:6px}
-.mi-consent-copy p{margin:.3rem 0 0;line-height:1.45}
-.mi-consent-buttons{display:flex;gap:.6rem;flex-wrap:wrap;flex-shrink:0}
+/* Fixed, non-modal footer strip; never reserve space under the header. */
+#mi-consent-prompt{position:fixed;inset:auto 0 0;z-index:35;box-sizing:border-box;background:#f5f3fa;color:#101d38;border-top:1px solid #d2c9df;box-shadow:0 -2px 12px #101d3812;padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));max-height:45dvh;overflow-y:auto}
+.mi-consent-inner{max-width:1120px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mi-consent-copy{min-width:0;font-size:15px;line-height:1.35}
+.mi-consent-copy strong{font-size:16px;line-height:1.25;font-weight:700}
+.mi-consent-copy a{color:#4e2e9b;font-weight:700;text-decoration:underline;text-underline-offset:.18em}
+.mi-consent-copy a:focus-visible{outline:2px solid #76549d;outline-offset:2px}
+.mi-consent-copy p{margin:2px 0 0;line-height:1.35}
+.mi-consent-buttons{display:grid;grid-template-columns:repeat(2,minmax(92px,1fr));gap:8px;flex-shrink:0}
 .mi-consent-buttons button,.mi-privacy-buttons button{font:inherit;font-weight:600;line-height:1.25;min-height:44px;padding:.55rem .85rem;border:1px solid #544168;color:#33234a;background:#fff;border-radius:5px;cursor:pointer}
+.mi-consent-buttons button{font-size:15px;font-weight:700;min-width:0;width:100%;padding:6px 12px;color:#4e2e9b;border-color:#4e2e9b}
 .mi-consent-buttons button:hover,.mi-privacy-buttons button:hover{background:#eee8f5}
 .mi-consent-buttons button:focus-visible,.mi-privacy-buttons button:focus-visible{outline:3px solid #76549d;outline-offset:3px}
 #mi-owner-indicator,#mi-privacy-notice{margin:0;padding:.4rem 0;color:#554063}
 .mi-privacy-buttons{display:flex;gap:.6rem;flex-wrap:wrap;margin:.5rem 0 1rem}
-@media(max-width:700px){#mi-consent-prompt{align-items:stretch;flex-direction:column;gap:.7rem}.mi-consent-buttons button{flex:1}.mi-privacy-controls{padding:.6rem .8rem}}
+@media(max-width:620px){.mi-consent-inner{align-items:stretch;flex-direction:column;gap:6px}.mi-consent-copy{font-size:14px}.mi-consent-copy strong{font-size:15px}.mi-consent-buttons{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{#mi-consent-prompt{display:none!important}html:has(#mi-consent-prompt:not([hidden])) body{padding-bottom:0}}
 .mi-consent-buttons button:disabled,.mi-privacy-buttons button:disabled{opacity:.48;cursor:not-allowed;background:#f3f3f3}
 #analytics-choices,#browser-exclusion{scroll-margin-top:7rem}

@@ -33,9 +33,16 @@
       }
     }
   }
+  // Reserve the measured footer strip height so the final page content is
+  // scrollable above it, also at mobile/zoomed widths. No consent state changes.
+  const prompt=document.getElementById('mi-consent-prompt');
+  const reserveBannerSpace=()=>document.documentElement.style.setProperty(
+    '--mi-consent-banner-height',prompt.hidden?'0px':Math.ceil(prompt.getBoundingClientRect().height)+'px');
+  if(typeof ResizeObserver==='function')new ResizeObserver(reserveBannerSpace).observe(prompt);
+  window.addEventListener('resize',reserveBannerSpace);
   function render(message=''){
     const current=choice();
-    document.getElementById('mi-consent-prompt').hidden=!(review||enabled)||current!=='unset'||!storageOK;
+    prompt.hidden=!(review||enabled)||current!=='unset'||!storageOK;
     document.getElementById('mi-owner-indicator').hidden=current!=='excluded';
     const status=document.getElementById('mi-privacy-choice-status');
     if(status)status.textContent=!storageOK?'Browser storage is unavailable. Analytics blocked.':current==='excluded'?'Analytics excluded on this browser.':current==='accept'?(enabled?'Analytics accepted.':review?'Analytics accepted for review only; tracking is disabled.':'Analytics currently disabled.') : current==='decline'?'Analytics declined.':'No analytics choice recorded; tracking blocked.';
@@ -43,6 +50,7 @@
     notice.textContent=message||(!storageOK?'Your browser cannot store analytics preferences. Analytics remains blocked.':'');
     notice.hidden=!notice.textContent;
     panel.hidden=[...panel.children].every(e=>e.hidden);
+    reserveBannerSpace();
     for(const b of document.querySelectorAll('[data-mi-privacy="accept"]'))b.disabled=current==='excluded'||(!enabled&&!review);
     for(const b of document.querySelectorAll('[data-mi-privacy="exclude"]'))b.disabled=current==='excluded';
     for(const b of document.querySelectorAll('[data-mi-privacy="remove"]'))b.disabled=current!=='excluded';
