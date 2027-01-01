@@ -50,6 +50,7 @@ if(page.key==='about') schema.mainEntity={...schema.author,url:canonical.toStrin
 <Fragment set:html={renderFooter(page.actions,page.path)} />
 <script is:inline src="/mi-approved/shared-actions.js"></script>
 {actionTracking && <script is:inline src="/mi-approved/release-analytics.js"></script>}
+    {releaseBuild && <script is:inline type="module" src="/mi-approved/mi-traffic-v1.mjs"></script>}
 {page.scripts.map((script) => <Fragment set:html={script}/>)}
 </body>
 </html>

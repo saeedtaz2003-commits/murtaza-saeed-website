@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "node scripts/build-mode.mjs",
     "preview": "astro preview",
-    "build:site": "astro build && node scripts/build-search.mjs && node scripts/release-robots.mjs"
+    "build:site": "astro build && node scripts/build-search.mjs && node scripts/release-robots.mjs && node scripts/build-traffic-routes.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.6.0",

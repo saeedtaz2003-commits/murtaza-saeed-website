@@ -2,5 +2,16 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "murtaza-saeed",
   "pages_build_output_dir": "./dist",
-  "compatibility_date": "2026-09-22"
+  "compatibility_date": "2026-09-22",
+  "env": {
+    "production": {
+      "d1_databases": [
+        {
+          "binding": "MI_TRAFFIC",
+          "database_name": "mi-traffic",
+          "database_id": "7c562ec5-aeaa-4223-acee-707770b0cd92"
+        }
+      ]
+    }
+  }
 }

@@ -94,6 +94,7 @@ const socialImageType = socialPath.endsWith('.webp')
     <Footer noActions={Astro.props.articleEnd} />
     <script is:inline src="/mi-approved/shared-actions.js"></script>
     {actionTracking && <script is:inline src="/mi-approved/release-analytics.js"></script>}
+    {releaseBuild && <script is:inline type="module" src="/mi-approved/mi-traffic-v1.mjs"></script>}
     <script>
       document.querySelectorAll('[data-content-share]').forEach((container) => {
         if (!(container instanceof HTMLElement) || container.dataset.shareReady === 'true') return;
