@@ -39,6 +39,7 @@ if(page.key==='about') schema.mainEntity={...schema.author,url:canonical.toStrin
 {page.styles.map((href:string)=><link rel="stylesheet" href={href}/>)}
 {page.key==='insights' && <noscript><style is:inline>#insights-controls{display:none!important}</style></noscript>}
 <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+<link rel="stylesheet" href="/mi-approved/mi-link-typography-v1.css" />
 </head>
 <body>
 {!releaseBuild && <div class="review">Private website review · Not published · Subscriptions inactive</div>}

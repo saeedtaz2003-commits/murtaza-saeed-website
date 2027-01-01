@@ -1,0 +1,34 @@
+/* MI approved site-wide link standard (1 January 2027).
+   Ordinary content links: bold, MI purple, underlined.
+   Header/footer nav, cards, thumbnails, controls and branded buttons are not ordinary text links. */
+body :is(main#main,main#content,main) a[href]:not(:where(
+  .button,.challenge-link,.engagement-link,.engagement-comment,.engagement-article,
+  .bb-slider-follow,.cap-card,.thinking-read,.archive-thumb,.funny-slide-image,
+  .insight-image,.fr-card-image,.mi-home-resource-thumb,
+  nav a,.engagement-policy a,[role="button"],:has(>img),:has(>picture)
+)),
+body :is(main#main,main#content,main) .thinking-read > span:last-child,
+body :is(main#main,main#content,main) .cap-card .jump,
+body :is(main#main,main#content,main) .mi-resource-secondary .scorecard-share-button {
+  color:#4e2e9b!important;
+  font-weight:700!important;
+  text-decoration:underline!important;
+  text-underline-offset:.18em;
+  text-decoration-thickness:1px;
+}
+body :is(main#main,main#content,main) a[href]:not(:where(
+  .button,.challenge-link,.engagement-link,.engagement-comment,.engagement-article,
+  .bb-slider-follow,.cap-card,.thinking-read,.archive-thumb,.funny-slide-image,
+  .insight-image,.fr-card-image,.mi-home-resource-thumb,
+  nav a,.engagement-policy a,[role="button"],:has(>img),:has(>picture)
+)):hover,
+body :is(main#main,main#content,main) .thinking-read:hover > span:last-child,
+body :is(main#main,main#content,main) .cap-card:hover .jump,
+body :is(main#main,main#content,main) .mi-resource-secondary .scorecard-share-button:hover {
+  color:#372268!important;
+}
+/* Preserve natural alignment of inline links and the existing functional
+   return/disclosure indicators; center standalone section-ending links. */
+body main :is(.more-link,.br-read,.mi-subscription-return,.scorecard-about-row) {
+  text-align:center;
+}
