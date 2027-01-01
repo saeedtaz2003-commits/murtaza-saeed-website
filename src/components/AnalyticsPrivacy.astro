@@ -29,15 +29,15 @@ html.mi-consent-banner-open #mi-privacy-controls{height:auto!important;min-heigh
 html.mi-consent-banner-open{scroll-padding-bottom:var(--mi-consent-banner-height,0px)}
 html.mi-consent-banner-open body{padding-bottom:var(--mi-consent-banner-height,0px)}
 html.mi-consent-banner-open #mi-privacy-controls{height:0!important}
-#mi-consent-prompt{position:fixed!important;top:auto!important;right:0!important;bottom:0!important;left:0!important;z-index:35;border-top:1px solid #d2c9df;border-bottom:0;box-shadow:0 -2px 12px #101d3812;max-height:45vh;max-height:45dvh;overflow-y:auto}
-.mi-consent-copy{font-size:17px}
+#mi-consent-prompt{position:fixed!important;top:auto!important;right:0!important;bottom:0!important;left:0!important;z-index:35;border-top:3px solid #6b258a;border-bottom:0;box-shadow:0 -2px 12px #101d3812;max-height:45vh;max-height:45dvh;overflow-y:auto}
+.mi-consent-copy{font-size:21px}
 }
 @media(max-width:620px){
 html.mi-consent-banner-open{scroll-padding-bottom:var(--mi-consent-banner-height,0px)}
 html.mi-consent-banner-open body{padding-bottom:var(--mi-consent-banner-height,0px)}
 html.mi-consent-banner-open #mi-privacy-controls{height:0!important}
-#mi-consent-prompt{position:fixed!important;top:auto!important;right:0!important;bottom:0!important;left:0!important;z-index:35;border-top:1px solid #d2c9df;border-bottom:0;box-shadow:0 -2px 12px #101d3812;padding:4px 10px;padding:4px max(10px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));max-height:45vh;max-height:45dvh;overflow-y:auto}
-.mi-consent-inner{align-items:stretch;flex-direction:column;gap:3px}.mi-consent-copy{font-size:14px}.mi-consent-buttons{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+#mi-consent-prompt{position:fixed!important;top:auto!important;right:0!important;bottom:0!important;left:0!important;z-index:35;border-top:3px solid #6b258a;border-bottom:0;box-shadow:0 -2px 12px #101d3812;padding:4px 10px;padding:4px max(10px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));max-height:45vh;max-height:45dvh;overflow-y:auto}
+.mi-consent-inner{align-items:stretch;flex-direction:column;gap:3px}.mi-consent-copy{font-size:20px}.mi-consent-buttons{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media print{#mi-consent-prompt{display:none!important}html.mi-consent-banner-open body{padding-bottom:0}}
 .mi-consent-buttons button:disabled,.mi-privacy-buttons button:disabled{opacity:.48;cursor:not-allowed;background:#f3f3f3}
