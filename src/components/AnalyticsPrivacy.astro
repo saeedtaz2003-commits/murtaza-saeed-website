@@ -15,6 +15,7 @@ html.mi-consent-banner-open #mi-privacy-controls{height:auto!important;min-heigh
 .mi-consent-copy a{color:#4e2e9b;font-weight:700;text-decoration:underline;text-underline-offset:.18em}
 .mi-consent-copy a:focus-visible{outline:2px solid #76549d;outline-offset:2px}
 .mi-consent-copy p{margin:0;line-height:1.25}
+.mi-consent-copy em{font-style:italic}
 .mi-consent-buttons{display:grid;grid-template-columns:repeat(2,minmax(92px,1fr));gap:8px;flex-shrink:0}
 .mi-consent-buttons button,.mi-privacy-buttons button{font:inherit;font-weight:600;line-height:1.25;min-height:44px;padding:.55rem .85rem;border:1px solid #544168;color:#33234a;background:#fff;border-radius:5px;cursor:pointer}
 .mi-consent-buttons button{font-size:15px;font-weight:700;min-width:0;width:100%;padding:4px 10px;color:#4e2e9b;border-color:#4e2e9b}
@@ -55,7 +56,7 @@ html.mi-consent-banner-open #mi-privacy-controls{height:0!important}
   <div id="mi-consent-prompt" hidden>
     <div class="mi-consent-inner">
       <div class="mi-consent-copy">
-        <p><span class="mi-consent-intro">Help me improve this website. </span>May I use Google Analytics to see what visitors find useful? No names or contact details are collected through analytics. <a href="/privacy-policy/#analytics-choices">Privacy choices</a></p>
+        <p><span class="mi-consent-intro">Help me improve this website. </span>May I use Google Analytics to see what visitors find useful? <em>No names or contact details are collected through analytics.</em> <a href="/privacy-policy/#analytics-choices">Privacy choices</a></p>
       </div>
       <div class="mi-consent-buttons">
         <button type="button" data-mi-privacy="accept"><span>Accept</span></button>
