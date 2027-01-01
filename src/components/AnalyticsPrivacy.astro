@@ -11,7 +11,7 @@ const { review = false, enabled = false } = Astro.props;
 html.mi-consent-banner-open #mi-privacy-controls{height:auto!important;min-height:0!important;padding:0!important;margin:0!important;max-width:none!important;border:0!important;position:static!important}
 #mi-consent-prompt{position:static!important;inset:auto!important;box-sizing:border-box;background:#f5f3fa;color:#101d38;border-block:1px solid #d2c9df;padding:4px 10px;max-height:none;overflow:visible}
 .mi-consent-inner{max-width:1120px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.mi-consent-copy{min-width:0;font-size:15px;line-height:1.25;color:#544168}
+.mi-consent-copy{min-width:0;font-size:15px;line-height:1.25;color:#6b258a;font-weight:600}
 .mi-consent-copy a{color:#4e2e9b;font-weight:700;text-decoration:underline;text-underline-offset:.18em}
 .mi-consent-copy a:focus-visible{outline:2px solid #76549d;outline-offset:2px}
 .mi-consent-copy p{margin:0;line-height:1.25}
@@ -34,17 +34,25 @@ html.mi-consent-banner-open #mi-privacy-controls{height:0!important}
 }
 @media print{#mi-consent-prompt{display:none!important}html.mi-consent-banner-open body{padding-bottom:0}}
 .mi-consent-buttons button:disabled,.mi-privacy-buttons button:disabled{opacity:.48;cursor:not-allowed;background:#f3f3f3}
+
+.mi-consent-buttons button{display:flex;align-items:center;min-height:36px;padding:0!important;border:0!important;background:transparent!important;color:#4e2e9b!important}
+.mi-consent-buttons button span{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:34px;width:100%;padding:3px 10px;border:1px solid #4e2e9b;border-radius:5px;background:#fff;color:#4e2e9b}
+.mi-consent-buttons button[data-mi-privacy="accept"] span{background:#4e2e9b;color:#fff}
+.mi-consent-buttons button[data-mi-privacy="accept"]:hover span{background:#3e237e}
+.mi-consent-buttons button[data-mi-privacy="decline"]:hover span{background:#eee8f5}
+@media(max-width:620px){.mi-consent-intro{display:none}.mi-consent-buttons button{min-height:44px}.mi-consent-buttons button span{min-height:34px}}
+
 #analytics-choices,#browser-exclusion{scroll-margin-top:7rem}
 </style>
 <section class="mi-privacy-controls" id="mi-privacy-controls" data-enabled={enabled?'true':'false'} data-review={review?'true':'false'} hidden aria-label="Analytics privacy">
   <div id="mi-consent-prompt" hidden>
     <div class="mi-consent-inner">
       <div class="mi-consent-copy">
-        <p>May I use Google Analytics to understand website usage? <a href="/privacy-policy/#analytics-choices">Privacy choices</a></p>
+        <p><span class="mi-consent-intro">Help me improve this website. </span>May I use Google Analytics to see what visitors find useful? No names or contact details are collected through analytics. <a href="/privacy-policy/#analytics-choices">Privacy choices</a></p>
       </div>
       <div class="mi-consent-buttons">
-        <button type="button" data-mi-privacy="accept">Accept</button>
-        <button type="button" data-mi-privacy="decline">Decline</button>
+        <button type="button" data-mi-privacy="accept"><span>Accept</span></button>
+        <button type="button" data-mi-privacy="decline"><span>Decline</span></button>
       </div>
     </div>
   </div>
