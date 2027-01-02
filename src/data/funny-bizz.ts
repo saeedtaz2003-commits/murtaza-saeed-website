@@ -97,6 +97,33 @@ For owners and CEOs, the real value of an annual review lies in <strong>the deci
 
 export const funnyBizzItems: readonly FunnyBizzItem[] = [
   {
+    "id": "sme-credit-guarantee-scheme",
+    "publishedAt": "2027-01-02",
+    "sliderCategory": "Featured Article",
+    "category": "Business Finance & Credit",
+    "title": "Why Are So Few SMEs Accessing Credit?",
+    "image": "/images/biz-buzz-sme-credit-guarantee.jpg",
+    "alt": "Satirical cartoon of an SME owner questioning a Treasury official carrying a sack marked KSh 3.25bn, with a Credit Guarantee Scheme sign. Headline: Helping SMEs Access Credit. Bottom caption: What Does This Mean for SMEs Seeking Loans?",
+    "copy": "In the year to June 2026, Kenya’s Credit Guarantee Scheme invested KSh 3.25bn in Treasury bills, while 120 MSMEs received KSh 165.3m in scheme-backed loans. Treasury says the invested funds were not immediately needed.\n\nAre businesses not applying, or are too many applications being declined? The scheme should publish applications received, approved, declined and pending, reasons for rejection, and amounts disbursed.\n\nApplying for finance, or been turned down? Use our free Business Loan Readiness Scorecard and guide.",
+    "archiveSummary": "Kenya’s Credit Guarantee Scheme invested idle funds in Treasury bills while relatively few businesses accessed new loans. What would help explain the limited uptake? Free loan readiness guide and scorecard.",
+    "destinationUrl": "/business-loan-readiness/",
+    "ctaLabel": "Get the Free Guide and Scorecard",
+    "seoTitle": "Why Are So Few SMEs Accessing Credit? | Biz Buzz | Murtaza Insights",
+    "metaDescription": "Kenya’s Credit Guarantee Scheme report raises questions about uptake. Explore the free Business Loan Readiness Scorecard for new or declined loan applicants.",
+    "sources": [
+      {
+        "label": "Daily Nation, 1 January 2027",
+        "url": "https://nation.africa/kenya/business/treasury-borrows-sh3-25bn-from-sme-guarantee-fund--11266130"
+      },
+      {
+        "label": "National Treasury CGS",
+        "url": "https://cgs.treasury.go.ke/site/product?code=CGS"
+      }
+    ],
+    "illustrationDisclosure": "AI-assisted cartoon; dialogue is fictional.",
+    "commentaryCopyHtml": "In the year to June 2026, <a href=\"https://nation.africa/kenya/business/treasury-borrows-sh3-25bn-from-sme-guarantee-fund--11266130\" target=\"_blank\" rel=\"noopener noreferrer\">Kenya’s Credit Guarantee Scheme</a> invested KSh 3.25bn in Treasury bills, while 120 MSMEs received KSh 165.3m in scheme-backed loans. Treasury says the invested funds were not immediately needed.\n\nAre businesses not applying, or are too many applications being declined? The scheme should publish applications received, approved, declined and pending, reasons for rejection, and amounts disbursed.\n\nApplying for finance, or been turned down? Use our free Business Loan Readiness Scorecard and guide."
+  },
+  {
     "id": "bank-disruptions-preparedness",
     "publishedAt": "2026-12-28",
     "sliderCategory": "Featured Article",
@@ -453,3 +480,4 @@ export const publicFunnyBizzItems = funnyBizzItems.filter(item => !item.hidden);
 // the selected item in the working slideshow.
 export const funnyBizzShareUrl = (id: string) => `${funnyBizzPermalink(id)}#view=slider`;
 export const funnyBizzViewerUrl = (id: string) => `/the-lighter-side/?meme=${encodeURIComponent(id)}#funny-slider`;
+
