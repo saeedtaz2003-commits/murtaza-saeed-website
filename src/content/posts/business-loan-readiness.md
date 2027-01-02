@@ -36,7 +36,7 @@ Getting a business loan is not simply about persuading the bank to say yes. It i
 
 A rejected application may reveal an issue with the business itself, the evidence presented or the type of facility requested. Each needs a different response.
 
-<div class="cyber-guide-actions"><a class="button" href="/downloads/business-loan-readiness-scorecard-v1.0.pdf" target="_blank" rel="noopener noreferrer">View Free Scorecard (PDF)</a><a class="button" href="/downloads/business-loan-readiness-scorecard-v1.0.pdf" download>Download Free Scorecard</a></div>
+<div class="cyber-guide-actions"><a class="button" href="/downloads/business-loan-readiness-scorecard-v1.1.pdf" target="_blank" rel="noopener noreferrer">View Free Scorecard (PDF)</a><a class="button" href="/downloads/business-loan-readiness-scorecard-v1.1.pdf" download>Download Free Scorecard</a></div>
 
 ## 1. Establish why you need to borrow
 
@@ -157,7 +157,7 @@ For other financing possibilities consult the [MSME Financing Gateway](https://k
 
 The free two-page scorecard translates these steps into a management decision: assess the evidence, test cash flow under pressure, and agree what to fix or clarify. Keep the completed worksheet private and share relevant records only through the lender's verified channel.
 
-<div class="cyber-guide-actions"><a class="button" href="/downloads/business-loan-readiness-scorecard-v1.0.pdf" target="_blank" rel="noopener noreferrer">View Free Scorecard (PDF)</a><a class="button" href="/downloads/business-loan-readiness-scorecard-v1.0.pdf" download>Download Free Scorecard</a></div>
+<div class="cyber-guide-actions"><a class="button" href="/downloads/business-loan-readiness-scorecard-v1.1.pdf" target="_blank" rel="noopener noreferrer">View Free Scorecard (PDF)</a><a class="button" href="/downloads/business-loan-readiness-scorecard-v1.1.pdf" download>Download Free Scorecard</a></div>
 
 The most important question is not, “Will the bank give me a loan?” It is, “Will my business be stronger after repaying it?”
 

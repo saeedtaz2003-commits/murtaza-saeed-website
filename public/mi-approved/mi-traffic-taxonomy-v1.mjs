@@ -7,6 +7,7 @@ export const CONTENTS = new Set('about experience free_resources calendar_2027 m
 export const EVENTS = new Set('page_view pdf_view_click pdf_download_click jpg_view_click jpg_download_click resource_share_click share_click copy_link_click comment_click assignment_enquiry_click whatsapp_contact_click email_click linkedin_outbound_click subscribe_link_click'.split(' '));
 export const RESOURCE_FILES = Object.freeze({
  '/downloads/business-loan-readiness-scorecard-v1.0.pdf':'business_loan_readiness',
+ '/downloads/business-loan-readiness-scorecard-v1.1.pdf':'business_loan_readiness',
  '/downloads/murtaza-insights-budget-review-scorecard-v1.1.pdf':'budget_review_scorecard',
  '/downloads/murtaza-insights-bank-disruption-checklist-v1.1.pdf':'bank_offline_checklist',
  '/downloads/murtaza-insights-customer-process-scorecard-v1.1.pdf':'customer_process_scorecard',
