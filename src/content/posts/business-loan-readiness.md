@@ -5,7 +5,7 @@ date: "2027-01-02"
 category: "Business Analysis & Strategy"
 summary: "A practical guide for first-time applicants and businesses whose loan applications have been rejected, with a free readiness scorecard and cash-flow stress test."
 seoTitle: "How to Improve Your Chances of Getting a Business Loan"
-metaDescription: "Prepare a stronger business loan application, understand rejection reasons, test repayment capacity and download a free Business Loan Readiness Scorecard."
+metaDescription: "Prepare a stronger business loan application, understand rejection reasons, test repayment capacity and use the free Business Loan Readiness Scorecard and Cash Flow Decision Tool."
 image: "/images/business-loan-readiness-card.jpg"
 imageAlt: "Business Loan Readiness Scorecard: assess your application and test your ability to repay."
 articleHero: {"image": "/images/business-loan-readiness-card.jpg", "alt": "Business Loan Readiness Scorecard: assess your application and test your ability to repay.", "width": 1200, "height": 630}
@@ -13,7 +13,7 @@ takeaways:
   - "A lender needs a credible purpose, verifiable records, repayment capacity and an acceptable credit and security profile."
   - "A loan can be affordable in the average month and unaffordable in a difficult one. Forecast actual receipts and payments, not just profit."
   - "If declined, find the specific reason and change the underlying weakness before applying again."
-  - "Use the free two-page scorecard to identify evidence gaps and test whether the proposed loan fits your business."
+  - "Use the free scorecard to identify evidence gaps and the 13-week Cash Flow Decision Tool to test near-term repayment pressures."
 sources:
   - text: "Kenya Bankers Association, State of the Banking Industry Report 2025 — MSME loan application funnel and rejection reasons (p. 47)"
     url: "https://www.kba.co.ke/wp-content/uploads/2025/08/STATE-OF-THE-BANKING-INDUSTRY-REPORT-2025.pdf#page=47"
@@ -36,7 +36,7 @@ Getting a business loan is not simply about persuading the bank to say yes. It i
 
 A rejected application may reveal an issue with the business itself, the evidence presented or the type of facility requested. Each needs a different response.
 
-<div class="cyber-guide-actions"><a class="button" href="/downloads/business-loan-readiness-scorecard-v1.1.pdf" target="_blank" rel="noopener noreferrer">View Free Scorecard (PDF)</a><a class="button" href="/downloads/business-loan-readiness-scorecard-v1.1.pdf" download>Download Free Scorecard</a></div>
+<div class="cyber-guide-actions"><a class="button" href="/downloads/business-loan-readiness-scorecard-v1.2.pdf" target="_blank" rel="noopener noreferrer">View Free Scorecard (PDF)</a><a class="button" href="/downloads/business-loan-readiness-scorecard-v1.2.pdf" download>Download Free Scorecard</a><a class="button" href="/cash-flow-decision-tool/">Use Free Cash Flow Tool</a></div>
 
 ## 1. Establish why you need to borrow
 
@@ -111,7 +111,7 @@ The base case appears to cover repayments. But a plausible slowdown creates a mo
 
 Test late customer payments, weaker sales, higher input costs and variable interest rates. For each month, reconcile opening cash plus net receipts, finance drawn and payments to closing cash, and compare closing cash to your minimum operating reserve. If the projected cash falls below that reserve, revisit the amount, timing, repayment structure or project itself before committing.
 
-Use the second page of the free scorecard to start this exercise. The *Murtaza Insights* Cash Flow Decision Tool is listed as forthcoming in [Free Resources](/free-resources/); the worksheet does not depend on that tool being published.
+Use page two of the free scorecard to start this exercise. Then use the free [13-week Cash Flow Decision Tool](/cash-flow-decision-tool/) to enter the proposed loan drawdown under Other cash in and scheduled principal and interest under Debt service. Test delayed customer collections and higher supplier costs, and review the lowest weekly cash balance. A 13-week forecast is a near-term liquidity test; also prepare a monthly forecast covering the full repayment term.
 
 ## 7. If your loan application is rejected
 
@@ -157,7 +157,7 @@ For other financing possibilities consult the [MSME Financing Gateway](https://k
 
 The free two-page scorecard translates these steps into a management decision: assess the evidence, test cash flow under pressure, and agree what to fix or clarify. Keep the completed worksheet private and share relevant records only through the lender's verified channel.
 
-<div class="cyber-guide-actions"><a class="button" href="/downloads/business-loan-readiness-scorecard-v1.1.pdf" target="_blank" rel="noopener noreferrer">View Free Scorecard (PDF)</a><a class="button" href="/downloads/business-loan-readiness-scorecard-v1.1.pdf" download>Download Free Scorecard</a></div>
+<div class="cyber-guide-actions"><a class="button" href="/downloads/business-loan-readiness-scorecard-v1.2.pdf" target="_blank" rel="noopener noreferrer">View Free Scorecard (PDF)</a><a class="button" href="/downloads/business-loan-readiness-scorecard-v1.2.pdf" download>Download Free Scorecard</a><a class="button" href="/cash-flow-decision-tool/">Use Free Cash Flow Tool</a></div>
 
 The most important question is not, “Will the bank give me a loan?” It is, “Will my business be stronger after repaying it?”
 

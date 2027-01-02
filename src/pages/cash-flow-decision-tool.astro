@@ -1,0 +1,79 @@
+---
+import AnalyticsPrivacy from '../components/AnalyticsPrivacy.astro';
+import source from '../tool-assets/cash-flow-decision-tool-v3.3.html?raw';
+const release = process.env.MI_RELEASE_BUILD === '1';
+const analytics = release && process.env.MI_ANALYTICS_APPROVED === '1';
+const canonical = new URL('/cash-flow-decision-tool/', Astro.site).toString();
+const title = 'Free 13-Week Cash Flow Decision Tool & Forecast Calculator | Murtaza Insights';
+const description = 'Build a free 13-week cash flow forecast, assess repayment and liquidity, stress-test delayed receipts and higher supplier costs, and compare weekly actuals. No sign-up required.';
+const image = new URL('/images/cash-flow-decision-tool-card.jpg',Astro.site).toString();
+const alt = 'Murtaza Insights 13-week cash flow decision calculator showing illustrative forecast results and a cash balance chart.';
+const styles = source.match(/<style>([\s\S]*?)<\/style>/)![1];
+const originalBody=source.match(/<body>([\s\S]*?)<script>/)![1];
+const scripts=[...source.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]);
+if(scripts.length!==2) throw new Error('Unexpected approved calculator script structure');
+const privateFeedback='https://docs.google.com/forms/d/e/1FAIpQLSdtXh701PJN5uja8t-xK507WiLmo8N6P0NSqX-v_WWiMIROwA/viewform?usp=pp_url&amp;entry.2017494071='+encodeURIComponent(canonical);
+const body=originalBody.replace(/<header>[\s\S]*?<\/header>/,'')
+ .replace('Private educational tool · One currency only; currency label does not convert amounts. No sign-up or automatic data transfer.', 'Free educational decision tool · One currency only; the currency label does not convert amounts. No sign-up or automatic transfer of forecast figures.')
+ .replace('© 2026 Murtaza Insights','© '+new Date().getFullYear()+' <i>Murtaza Insights</i>')
+ .replaceAll('https://forms.gle/7bd6s91ezQGqkLHf9',privateFeedback)
+ .replace('<div class="workspace">','<p class="loan-context">Preparing a business loan application? Include proposed loan proceeds under Other cash in and scheduled repayments under Debt service. This 13-week forecast complements the <a href="/business-loan-readiness/">Business Loan Readiness guide and scorecard</a>; separately assess the full repayment term.</p><div class="workspace">')
+ .replace('<p class="muted">Additional tools planned for Murtaza Insights:</p>', '<p><a href="/free-resources/">Explore all free resources</a></p><p class="muted">Additional decision tools planned for Murtaza Insights:</p>')
+ .replace('Comments &amp; Feedback</a>','Send a Comment</a>')
+ .replace('<div class="footer-controls"><div class="footer-copyright">','<div class="footer-controls"><div class="footer-copyright">');
+const schema={'@context':'https://schema.org','@type':'WebApplication',name:'Cash Flow Decision Tool',alternateName:'13-week cash flow forecast and decision calculator',url:canonical,description,applicationCategory:'FinanceApplication',operatingSystem:'Any web browser',browserRequirements:'JavaScript enabled',softwareVersion:'3.3',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},creator:{'@type':'Person',name:'Murtaza Saeed',url:new URL('/about/',Astro.site).toString()},publisher:{'@type':'Organization',name:'Murtaza Insights',url:Astro.site.toString()},image};
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content={release?'index,follow':'noindex,nofollow'} />
+<meta name="description" content={description} />
+<title>{title}</title>
+<link rel="canonical" href={canonical} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<meta property="og:site_name" content="Murtaza Insights" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={image} />
+<meta property="og:image:alt" content={alt} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={alt} />
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+<style is:inline set:html={styles} />
+<style is:inline>
+.tool-header .tool-brand{display:flex;align-items:center;gap:10px;color:white;text-decoration:none;font-weight:750}
+.tool-header .tool-brand img{width:118px;height:auto;display:block;background:white;border-radius:4px;padding:3px}
+.tool-header nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tool-header nav a{color:white;white-space:nowrap;font-size:13px;font-weight:650}
+.tool-header .tool-version{font-size:12px;color:#e9ddf6}
+.loan-context{font-size:13px;max-width:1100px;margin:0 0 16px;color:var(--muted)}
+.loan-context a,.other-tools-list a{font-weight:700}
+.tool-footnav{max-width:1450px;margin:0 auto;padding:0 24px 18px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:12px}
+.tool-footnav a{font-weight:650}
+@media(max-width:560px){.tool-header .tool-brand img{width:100px}.tool-header nav{gap:9px}.tool-header nav a{font-size:12px}.loan-context{font-size:12px}.tool-footnav{padding:0 12px 15px}}
+@media print{.tool-footnav{display:none!important}}
+</style>
+</head>
+<body>
+<header class="tool-header"><div>
+  <a href="/" class="tool-brand" aria-label="Murtaza Insights home"><img src="/images/murtaza-insights-full-logo-canonical.png" alt="Murtaza Insights" width="2048" height="768" /></a>
+  <nav aria-label="Tool navigation"><a href="/">Home</a><a href="/free-resources/">Free Resources</a><a href="/business-loan-readiness/">Loan Readiness Guide</a></nav>
+  <span class="tool-version">{release?'Free decision tool':'Private review prototype'} · V3.3</span>
+</div></header>
+<AnalyticsPrivacy review={!release} enabled={analytics} />
+<Fragment set:html={body} />
+<nav class="tool-footnav" aria-label="Website navigation"><a href="/">Home</a><a href="/free-resources/">Free Resources</a><a href="/insights/">Insights</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav>
+{scripts.map(script=><script is:inline set:html={script} />)}
+{analytics && <script is:inline src="/mi-approved/release-analytics.js"></script>}
+{release && <script type="module" is:inline src="/mi-approved/mi-traffic-v1.mjs"></script>}
+</body>
+</html>
