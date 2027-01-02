@@ -67,6 +67,7 @@ import {ROUTES} from './mi-traffic-routes-v1.mjs';
    let u;try{u=new URL(el.href)}catch{return}
    const rid= u.origin===location.origin ? RESOURCE_FILES[u.pathname] : null;
    if(rid){
+    if(u.pathname.toLowerCase().endsWith('.xlsx'))return send('xlsx_download_click',rid);
     const kind=u.pathname.toLowerCase().endsWith('.jpg')?'jpg':'pdf';
     return send(kind+(el.hasAttribute('download')?'_download_click':'_view_click'),rid);
    }
@@ -78,3 +79,4 @@ import {ROUTES} from './mi-traffic-routes-v1.mjs';
    if((u.hostname==='linkedin.com'||u.hostname.endsWith('.linkedin.com'))&&u.pathname.startsWith('/in/'))return send('linkedin_outbound_click');
  },true);
 })();
+

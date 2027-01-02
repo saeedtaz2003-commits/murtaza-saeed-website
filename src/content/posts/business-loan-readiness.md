@@ -111,7 +111,7 @@ The base case appears to cover repayments. But a plausible slowdown creates a mo
 
 Test late customer payments, weaker sales, higher input costs and variable interest rates. For each month, reconcile opening cash plus net receipts, finance drawn and payments to closing cash, and compare closing cash to your minimum operating reserve. If the projected cash falls below that reserve, revisit the amount, timing, repayment structure or project itself before committing.
 
-Use page two of the free scorecard to start this exercise. Then use the free [13-week Cash Flow Decision Tool](/cash-flow-decision-tool/) to enter the proposed loan drawdown under Other cash in and scheduled principal and interest under Debt service. Test delayed customer collections and higher supplier costs, and review the lowest weekly cash balance. A 13-week forecast is a near-term liquidity test; also prepare a monthly forecast covering the full repayment term.
+Use page two of the free scorecard to start this exercise. Then use the free [13-week Cash Flow Decision Tool](/cash-flow-decision-tool/) to enter the proposed loan drawdown under Other cash in and scheduled principal and interest under Debt service. Test delayed customer collections and higher supplier costs, and review the lowest weekly cash balance. A 13-week forecast is a near-term liquidity test; also prepare a monthly forecast covering the full repayment term. For offline use, [download the free Excel cash flow workbook](/downloads/cash-flow-decision-tool-excel-v1.0.xlsx).
 
 ## 7. If your loan application is rejected
 

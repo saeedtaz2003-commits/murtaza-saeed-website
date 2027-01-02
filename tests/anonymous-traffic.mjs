@@ -31,3 +31,9 @@ assert.equal(sqlite.prepare('SELECT count FROM mi_traffic_daily WHERE qa=0').get
 const cols=sqlite.prepare('PRAGMA table_info(mi_traffic_daily)').all().map(x=>x.name);
 assert.deepEqual(cols,['day','page','event','resource','source','medium','campaign','content','qa','count']);
 console.log('PASS aggregate increment, separate QA, no visitor fields, rejected arbitrary labels, unknown paths, cross-origin, bots, privacy signals and preview.');
+
+const excelEvent={...valid,page:'/cash-flow-decision-tool/',event:'xlsx_download_click',resource:'cash_flow_decision_tool'};
+assert.equal(await call(excelEvent),204);
+assert.equal(sqlite.prepare("SELECT count FROM mi_traffic_daily WHERE event='xlsx_download_click'").get().count,1);
+assert.equal(await call({...excelEvent,forecast_amount:100000}),400);
+console.log('PASS Excel download event uses only allowlisted non-personal labels.');
